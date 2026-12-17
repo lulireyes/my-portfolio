@@ -15,10 +15,10 @@
   --letra-texto-l:clamp(17px,1.35vw,20px);
   --letra-subtitulo:clamp(20px,1.7vw,26px);
   --letra-destacado:clamp(21px,2.2vw,34px);
-  --titular-s:clamp(36px,5.6vw,92px);
-  --titular-m:clamp(52px,8.2vw,138px);
-  --titular-l:clamp(52px,11vw,186px);
-  --titular-xl:clamp(56px,13vw,214px);
+  --titular-s:clamp(36px,4.2vw,60px);
+  --titular-m:clamp(42px,6vw,88px);
+  --titular-l:clamp(48px,7.6vw,110px);
+  --titular-xl:clamp(56px,8.4vw,120px);
   /* Espacio */
   --esp-1:8px;
   --esp-2:12px;
@@ -26,7 +26,8 @@
   --esp-4:24px;
   --esp-5:32px;
   --margen:clamp(10px,1.5vw,24px);
-  --lado:max(clamp(10px,14vw - 58px,10vw),(100vw - 1600px)/2);
+  --lado:max(clamp(10px,14vw - 58px,10vw),(100vw - 1530px)/2);
+  --centro:max(var(--lado),(100vw - 1300px)/2);
   --aire:clamp(20px,3.4vw,56px);
   --seccion:clamp(80px,11vw,180px);
   /* Forma */
