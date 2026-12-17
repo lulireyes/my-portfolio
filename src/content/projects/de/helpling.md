@@ -32,7 +32,7 @@ highlights:
     title: Growth, Retention & A/B-Tests
     href: "#growth-retention"
     after: " für Conversion und Retention vorangetrieben und dabei qualitative Erkenntnisse, Produktdaten und Experimente kombiniert, um Chancen zu erkennen – mit "
-    emphasis: "7 % mehr Conversion als Ergebnis."
+    emphasis: "15 % mehr Conversion als Ergebnis."
 sections:
   - id: resolution-center
     title: Resolution Center
@@ -286,7 +286,7 @@ sections:
         layout: hero
         title: Growth, Retention & A/B-Tests
         tagline: Die unsichtbare Hürde am Anfang des Funnels finden – und die Lösung Woche für Woche belegen.
-        impactLine: +7 % Conversion, >90 % Nutzerzufriedenheit und hohe langfristige Nutzung in Deutschland und Singapur.
+        impactLine: +15 % Conversion, >90 % Nutzerzufriedenheit und hohe langfristige Nutzung in Deutschland und Singapur.
         figures:
           - src: /img/projects/helpling/helpling-growth-hero.webp
             alt: Growth und Experimente – pastellfarbene Pfade, die nach oben zu einem leuchtenden Punkt führen und Momentum sowie schrittweise Verbesserungen ausdrücken.
@@ -302,7 +302,7 @@ sections:
         paragraphs:
           - Growth- und Retention-Kennzahlen in Deutschland und Singapur durch kontinuierliche wöchentliche A/B-Tests voranbringen.
           - Enge Zusammenarbeit mit Product Managern, Data, Engineering, Marketing, Operations und Business-Stakeholdern.
-        lead: "+7 % Conversion, >90 % Nutzerzufriedenheit und hohe langfristige Nutzung."
+        lead: "+15 % Conversion, >90 % Nutzerzufriedenheit und hohe langfristige Nutzung."
         roleLine: "Rolle: Senior Product Designerin (Growth & Retention)"
         responsibilities: "Umfang: Growth- und Retention-Strategie, wöchentliche A/B-Tests, Nutzerinterviews, Usability-Tests, Wettbewerbsanalyse, funktionsübergreifende Workshops, Interaction Design & Prototyping"
 
@@ -370,7 +370,7 @@ sections:
         lead: Das Gewinnerexperiment brachte messbar mehr Conversion und starke Zufriedenheitssignale – und war ein Jahr später immer noch live. Ein Beleg dafür, dass es über einen einmaligen Test hinaus dauerhaften Wert schafft.
         pullQuote: Ein wöchentliches Experiment, das zum festen Bestandteil des Produkts wurde.
         metrics:
-          - value: +7 %
+          - value: +15 %
             label: Conversion
             verified: true
           - value: "90 %"
