@@ -26,6 +26,7 @@
   --esp-4:24px;
   --esp-5:32px;
   --margen:clamp(10px,1.5vw,24px);
+  --lado:max(clamp(10px,14vw - 58px,10vw),(100vw - 1600px)/2);
   --aire:clamp(20px,3.4vw,56px);
   --seccion:clamp(80px,11vw,180px);
   /* Forma */

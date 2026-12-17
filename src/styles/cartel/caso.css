@@ -10,7 +10,7 @@ a{text-underline-offset:.2em}
 .ba div{display:flex;gap:clamp(0px,2vw,30px)}
 .ba div a{font-weight:600;text-decoration:none;min-height:var(--control-s);display:inline-flex;align-items:center;padding:0 18px;border-radius:var(--radio-control);transition:background var(--rapido)}
 .ba div a:hover{background:var(--granate)}
-.it{margin:0 clamp(10px,3.900vw,64px);border-radius:var(--radio);padding:var(--aire);min-height:min(calc(100svh - 168px),820px);display:grid;grid-template-columns:minmax(0,1.200fr) minmax(0,1fr);gap:calc(var(--aire)*1.500);align-items:center;scroll-margin-top:110px}
+.it{margin:0 max(clamp(10px,3.900vw,64px),(100vw - 1600px)/2);border-radius:var(--radio);padding:var(--aire);min-height:min(calc(100svh - 168px),820px);display:grid;grid-template-columns:minmax(0,1.200fr) minmax(0,1fr);gap:calc(var(--aire)*1.500);align-items:center;scroll-margin-top:110px}
 .it>div:first-child{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:var(--esp-5)}
 .it h1{font-size:var(--titular-s);line-height:.9;text-wrap:balance}
 .it .sb{font-weight:800;font-size:var(--letra-subtitulo);line-height:1.200;letter-spacing:-.02em;margin:var(--esp-3) 0}

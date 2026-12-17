@@ -2,7 +2,7 @@
 
 
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;font:400 var(--letra-texto)/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4,p,dl,dd,ul,figure,blockquote{margin:0;padding:0}
 ul{list-style:none}
