@@ -1,0 +1,21 @@
+---
+/** Dirección antigua: los tres casos de Helpling ahora tienen página propia. */
+import { r } from '../../../lib/cartel';
+const destino = r('es/projects/resolution-center/');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Resolution Center, caso de Luli Reyes</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={destino} />
+    <meta http-equiv="refresh" content={`0;url=${destino}`} />
+    <script is:inline define:vars={{ destino, base: r('es/projects/') }}>
+      const nuevas = { '#design-system': 'design-system/', '#growth': 'crecimiento/', '#growth-retention': 'crecimiento/' };
+      location.replace(nuevas[location.hash] ? base + nuevas[location.hash] : destino);
+    </script>
+  </head>
+  <body><a href={destino}>Ver el caso</a></body>
+</html>

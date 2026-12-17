@@ -61,3 +61,14 @@ There is a draft template at `src/content/projects/example-case-study.md`. Set `
 npm run build
 npm run preview
 ```
+
+## Portfolio en español (diseño cartel)
+
+Las páginas de `/es/` usan un diseño propio. Las de inglés (`/`) y alemán (`/de/`) siguen con el diseño anterior.
+
+- Portada: `src/pages/es/index.astro`
+- Casos: `src/pages/es/projects/*.astro`, todos con el componente `src/components/cartel/Caso.astro`
+- Currículum: `src/pages/es/cv.astro`
+- Documentación del design system: `src/pages/es/design-system.astro`
+- Colores, tamaños y espacios: `src/styles/cartel/tokens.css`
+- Imágenes y vídeos: `public/cartel/`

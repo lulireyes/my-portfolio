@@ -1,0 +1,58 @@
+---
+import Caso from '../../../components/cartel/Caso.astro';
+import { m } from '../../../lib/cartel';
+---
+
+<Caso
+  nombre="Yoona.ai"
+  subtitulo="Inteligencia artificial al ritmo de quien diseña moda"
+  entrada="Yoona analiza datos y propone diseños de ropa listos para producir. Rediseñé la web y la app de escritorio para que una tecnología compleja se sintiera clara y cercana."
+  descripcion="Caso de estudio de Yoona.ai: inteligencia artificial al ritmo de quien diseña moda. Contexto, proceso, decisiones, resultados y aprendizajes."
+  superficie="s-granate"
+  datos={[
+    ["Rol", "Product Designer, de principio a fin, 2020"],
+    ["Equipo", "Startup de moda e IA, parte de Techstars"],
+    ["Alcance", "Web, app de escritorio y primeros componentes del Design System"],
+    ["Reto", "Convertir algoritmos y datos en pantallas limpias, humanas y predecibles."],
+    ["Resultado", "Una primera versión completa, en producción."],
+  ]}
+  imagenes={["yo2", "yo1", "yo3", "yo4"]}
+  partes={[["intro", "Intro"], ["contexto", "El problema"], ["investigacion", "Investigación"], ["solucion", "Solución"], ["pruebas", "Pruebas"], ["resultados", "Resultados"], ["aprendizajes", "Aprendizajes"]]}
+  aprendizaje={{
+    antes: "Cuanto más compleja es la tecnología, más sencilla tiene que ser la conversación.",
+    cita: "No querían una herramienta de IA. Querían seguir creando.",
+    despues: "Escuchar primero cómo trabaja la gente me ahorró diseñar algo impresionante que nadie habría usado.",
+  }}
+  siguiente={{ ruta: 'es/projects/resolution-center/', nombre: "Resolution Center" }}
+>
+<section class="bl es" id="contexto">
+<h2>El problema</h2><p>El diseño 3D con IA tiene un potencial enorme, pero <b>su complejidad echaba para atrás</b> a los profesionales de la moda y a quienes gestionan el producto.</p><p>Había que traducir algoritmos y muchísimos datos a pantallas fáciles de leer. Así las marcas podían <b>producir menos muestras físicas</b> y salir antes al mercado, sin una curva de aprendizaje que las frenara.</p><p class="gq">¿Cómo hacemos que la IA ayude a crear sin ponerse en medio?</p></section>
+<section class="bl an">
+<figure class="fg cine"><img src={m('img/y_tela.webp')} alt="Figura cubierta por una tela blanca que ondea contra un cielo azul" width="1005" height="632" loading="lazy"><div class="pie"><span></span><button class="rb" type="button" data-z={m('img/y_tela.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl es" id="investigacion">
+<h2>Hablar con quien hace la ropa</h2><p>Organicé una fase de investigación con <b>entrevistas a diseñadores de moda y directores de producto</b>, para entender cómo trabajaban antes de proponer nada.</p></section>
+<section class="bl an">
+<div class="in"><span class="eq">Insight</span>
+<h2>Nadie quería aprender otra herramienta</h2><p>Querían seguir creando a su manera, con alguien al lado que analizara tendencias y preparara los patrones de base. La IA tenía que ser ese copiloto.</p></div></section>
+<section class="bl so2" id="solucion"><div><span class="eq">Solución</span>
+<h2>1. Un solo camino, de la idea al archivo</h2><p>Diseñé el recorrido completo: <b>desde los datos de tendencias hasta el archivo 3D listo para producir</b> o para verlo en realidad aumentada.</p><p>El objetivo era una promesa sencilla: llegar a producción en tres clics.</p></div>
+<figure class="fg "><img src={m('img/y_web.webp')} alt="Portátil con la app de Yoona: colección de camisetas generadas" width="779" height="420" loading="lazy"><div class="pie"><figcaption>Una colección de camisetas, lista para elegir.</figcaption><button class="rb" type="button" data-z={m('img/y_web.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Solución</span>
+<h2>2. Componentes hechos para esto</h2><p>Creé piezas de interfaz <b>pensadas para manejar prendas en 3D y visualizar datos</b>, con las bases de un Design System que pudiera crecer.</p><p>También sumé el impacto ambiental al panel, en tiempo real, para que formara parte de la decisión.</p></div>
+<figure class="fg "><img src={m('img/yo1.webp')} alt="Conjunto deportivo en 3D flotando sobre fondo oscuro" width="920" height="920" loading="lazy"><div class="pie"><figcaption>Una prenda en 3D, para verla por todos lados antes de coserla.</figcaption><button class="rb" type="button" data-z={m('img/yo1.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Solución</span>
+<h2>3. Que pareciera moda, no software</h2><p>Le di un lenguaje visual fresco y refinado, <b>lejos del aspecto frío de las herramientas de empresa</b> y cerca de la gente que iba a usarla.</p></div>
+<figure class="fg pelicula"><video src={m('video/yoona.mp4')} muted loop playsinline preload="metadata" aria-label="Vídeo con prendas en 3D generadas con Yoona"></video><div class="pie"><figcaption>Prendas en 3D, en el vídeo de Yoona.</figcaption><button class="rb" type="button" data-v aria-label="Reproducir o pausar el vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pz" d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path class="pl" d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg></button></div></figure></section>
+<section class="bl es" id="pruebas">
+<h2>Probar hasta que fluyera</h2><p>Hice prototipos interactivos muy cercanos al producto final para simular <b>la creación en 3D y la vista en realidad aumentada</b>.</p><p>Con varias rondas de pruebas de usabilidad fuimos quitando fricción en los momentos más delicados del trabajo.</p></section>
+<section class="bl an" id="resultados">
+<div class="ca">
+<h2>Del prototipo a producción</h2><p></p></div>
+<ul class="tc">
+<li>
+<h3>En producción</h3><p>La primera versión completa llegó a producción y las marcas empezaron a digitalizar sus colecciones con ella.</p></li>
+<li>
+<h3>Menos muestras</h3><p>Trabajar en 3D acorta el desarrollo de una colección y reduce los prototipos físicos.</p></li>
+<li>
+<h3>Una marca más clara</h3><p>Una interfaz coherente que explica bien el valor de una tecnología avanzada.</p></li></ul></section>
+</Caso>

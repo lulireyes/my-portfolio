@@ -1,0 +1,75 @@
+---
+import Caso from '../../../components/cartel/Caso.astro';
+import { m } from '../../../lib/cartel';
+---
+
+<Caso
+  nombre="Resolution Center"
+  subtitulo="Diseñar para dos personas que creen tener razón"
+  entrada="En Helpling, las quejas entre clientes y limpiadores las resolvía una persona del equipo, una por una. Diseñé un espacio donde los casos predecibles se resuelven solos y las personas se ocupan de los que de verdad las necesitan."
+  descripcion="Caso de estudio de Resolution Center: diseñar para dos personas que creen tener razón. Contexto, proceso, decisiones, resultados y aprendizajes."
+  superficie="s-granate"
+  datos={[
+    ["Rol", "Product Designer, de principio a fin, durante 6 meses"],
+    ["Equipo", "Producto, Operaciones, Datos e Ingeniería"],
+    ["Alcance", "App de clientes y app de proveedores"],
+    ["Reto", "Resolver cada vez más quejas sin que el trabajo del equipo creciera al mismo ritmo."],
+    ["Resultado", "35% menos de coste operativo en Alemania y un 91% de adopción del autoservicio."],
+  ]}
+  imagenes={["rc1", "rc2", "rc3", "rc4"]}
+  partes={[["intro", "Intro"], ["contexto", "El problema"], ["proceso", "Proceso"], ["decisiones", "Decisiones"], ["resultados", "Resultados"], ["aprendizajes", "Aprendizajes"]]}
+  aprendizaje={{
+    antes: "La justicia y la sensación de justicia no son lo mismo. Mostrar el estado no cambió el resultado de ningún caso. Cambió cuán justo se sentía el proceso.",
+    cita: "La automatización debería quitar fricción, no la sensación de ser escuchado.",
+    despues: "La eficiencia no puede lograrse a costa de la confianza. Automatizar solo funciona si las dos partes pueden entender y aceptar el proceso.",
+  }}
+  siguiente={{ ruta: 'es/projects/design-system/', nombre: "Design System" }}
+>
+<section class="bl es" id="contexto">
+<h2>El problema</h2><p>Cuando un limpiador no se presenta, o las horas facturadas no coinciden con las trabajadas, <b>dos personas quedan en lados opuestos</b> y las dos se sienten perjudicadas.</p><p>Cada uno de esos casos iba a Operaciones para investigar y decidir. Funcionaba mientras había pocos. Pero en un marketplace cada nueva reserva puede convertirse en una nueva queja, así que <b>crecer significaba más trabajo manual</b>.</p><p class="gq">¿Cómo resolvemos más casos sin que nadie sienta que no lo han escuchado?</p></section>
+<section class="bl so2"><div><span class="eq">A quién afectaba</span>
+<h2>Tres necesidades, un sistema</h2><p><b>Los clientes</b> querían la prueba de que su problema y su dinero estaban en buenas manos.</p><p><b>Los proveedores</b> querían que su trabajo y sus ingresos se juzgaran con justicia.</p><p><b>Operaciones</b> investigaba a mano casos que seguían siempre los mismos pocos patrones.</p></div>
+<figure class="fg venn"><svg viewBox="0 0 560 520" role="img" aria-label="Tres círculos que se cruzan: clientes, proveedores y Operaciones"><g fill="none" stroke-width="5"><circle cx="280" cy="180" r="150" stroke="var(--bermellon)"/><circle cx="180" cy="340" r="150" stroke="var(--rosa)"/><circle cx="380" cy="340" r="150" stroke="var(--ambar)"/></g><g font-family="Gig" font-weight="900" font-size="31" text-anchor="middle"><text x="280" y="130" fill="var(--bermellon)">CLIENTES</text><text x="134" y="392" fill="var(--rosa)">PROVEEDORES</text><text x="428" y="392" fill="var(--ambar)">OPERACIONES</text></g></svg></figure></section>
+<section class="bl an" id="proceso">
+<div class="ca">
+<h2>Primero entender el servicio</h2><p>Antes de dibujar una pantalla, mapeé el servicio: cómo entraban las quejas, dónde intervenía Operaciones y qué limitaba la automatización.</p><p>Los datos y las conversaciones con Operaciones mostraron que <b>la mayoría de los casos repetía un puñado de situaciones</b>. No todos, pero sí los suficientes para diseñar un autoservicio.</p></div>
+<div class="dos">
+<figure class="fg "><img src={m('img/c_mapa.webp')} alt="Manos colocando notas adhesivas sobre un mapa del recorrido impreso" width="1024" height="593" loading="lazy"><div class="pie"><figcaption>El mapa del recorrido, trabajado con los demás equipos.</figcaption><button class="rb" type="button" data-z={m('img/c_mapa.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure>
+<figure class="fg "><img src={m('img/c_pizarra.webp')} alt="Boceto en pizarra de la página de un caso con las opciones de reembolsar y rechazar" width="1024" height="576" loading="lazy"><div class="pie"><figcaption>Primera lógica de reembolsos: total, parcial y por horas.</figcaption><button class="rb" type="button" data-z={m('img/c_pizarra.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></div></section>
+<section class="bl an">
+<div class="in"><span class="eq">Insight</span>
+<h2>Un resultado justo puede sentirse injusto</h2><p>La gente no solo buscaba una respuesta. Necesitaba saber qué estaba pasando, qué información se había tenido en cuenta y qué venía después.</p></div></section>
+<section class="bl so2" id="decisiones"><div><span class="eq">Decisiones</span>
+<h2>1. Mostrar el proceso, no solo el resultado</h2><p>En las pruebas de usabilidad, tanto clientes como proveedores tenían dificultades para encontrar el estado de su caso. Estaba enterrado. Lo moví al frente: <b>lo primero que ves al entrar es en qué punto está tu caso</b>.</p><p><b>A cambio de:</b> los límites legales restringían lo que podíamos contar. Diseñé para que el proceso fuera claro, sin explicar una lógica de decisión que no podíamos compartir.</p></div>
+<figure class="fg alta"><img src={m('img/c_estado.webp')} alt="Pantalla con el estado de un caso y su línea de tiempo: registro, revisión y resolución estimada" width="900" height="1957" loading="lazy"><div class="pie"><figcaption>El estado del caso, siempre a la vista.</figcaption><button class="rb" type="button" data-z={m('img/c_estado.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Decisiones</span>
+<h2>2. Un modelo, dos lados</h2><p>Cliente y proveedor comparten <b>la misma estructura de caso</b>, y cada uno la ve desde lo que necesita.</p><p><b>A cambio de:</b> sus intereses podían chocar dentro de la misma queja. Diseñé para que el proceso fuera justo para los dos, en lugar de mejorar la experiencia de una sola parte.</p></div>
+<figure class="fg "><img src={m('img/c_respuesta.webp')} alt="Flujo de pantallas con la respuesta del proveedor a una queja" width="1400" height="919" loading="lazy"><div class="pie"><figcaption>El recorrido del proveedor cuando recibe una queja.</figcaption><button class="rb" type="button" data-z={m('img/c_respuesta.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Decisiones</span>
+<h2>3. Automatizar lo predecible, proteger las excepciones</h2><p>Las ausencias, las cancelaciones y las horas mal facturadas siguen <b>rutas claras que terminan en un reembolso total o parcial</b>.</p><p><b>A cambio de:</b> no todo podía automatizarse. Cuando un caso se sale de lo habitual, hay un camino directo a una persona. El objetivo no era automatizar lo máximo, sino lo adecuado para cada caso.</p></div>
+<figure class="fg "><img src={m('img/c_noesta.webp')} alt="Flujo de pantallas para cuando el limpiador no se presenta" width="1800" height="1378" loading="lazy"><div class="pie"><figcaption>Qué pasa cuando el limpiador no llega.</figcaption><button class="rb" type="button" data-z={m('img/c_noesta.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an">
+<div class="ca">
+<h2>De principio a fin</h2><p>Operaciones aportó los patrones y las excepciones. Datos mostró cuáles merecía la pena ordenar. Ingeniería definió qué se podía automatizar de verdad y Producto equilibró prioridades. <b>Mi trabajo fue unirlo todo en una sola experiencia</b>.</p></div>
+<figure class="fg "><img src={m('img/c_flujo.webp')} alt="Flujo completo de pantallas desde que un cliente reporta un problema" width="1800" height="864" loading="lazy"><div class="pie"><figcaption>El flujo completo del cliente, desde que reporta un problema.</figcaption><button class="rb" type="button" data-z={m('img/c_flujo.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">El producto</span>
+<h2>Así funciona</h2><p>El cliente elige qué ha pasado, ve qué puede pedir y sigue su caso desde el mismo sitio.</p><p>¿Quieres ver el flujo completo? <a href="mailto:lucianareyes@gmail.com">Escríbeme</a> y te lo enseño.</p></div>
+<figure class="fg mov"><video src={m('video/resolution-center.mp4')} muted loop playsinline preload="metadata" aria-label="Recorrido por el Resolution Center en la app de Helpling"></video><div class="pie"><figcaption>El Resolution Center en la app.</figcaption><button class="rb" type="button" data-v aria-label="Reproducir o pausar el vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pz" d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path class="pl" d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg></button></div></figure></section>
+<section class="bl an" id="resultados">
+<div class="ca">
+<h2>Más casos resueltos, menos trabajo manual</h2><p>No fue solo una mejor experiencia para el cliente. Cambió dónde hacían falta las personas del equipo.</p></div>
+<dl class="ci"><div><dt>35%</dt><dd>menos coste operativo en Alemania</dd></div><div><dt>91%</dt><dd>de adopción del autoservicio</dd></div><div><dt>84%</dt><dd>de los casos resueltos sin un agente</dd></div></dl>
+<ul class="tc d2">
+<li>
+<h3>Antes</h3>
+<ul>
+<li>Investigación manual de casos que se repetían</li>
+<li>Operaciones ocupada en situaciones predecibles</li>
+<li>Poca visibilidad para clientes y proveedores</li></ul></li>
+<li>
+<h3>Después</h3>
+<ul>
+<li>Autoservicio para lo predecible</li>
+<li>Operaciones centrada en los casos complejos</li>
+<li>Un modelo que puede crecer con el marketplace</li></ul></li></ul></section>
+</Caso>

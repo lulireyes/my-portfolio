@@ -1,0 +1,75 @@
+---
+import Caso from '../../../components/cartel/Caso.astro';
+import { m } from '../../../lib/cartel';
+---
+
+<Caso
+  nombre="AnyMove"
+  subtitulo="Diseñar una plataforma de movilidad antes de que existiera"
+  entrada="Un proyecto confidencial con una idea ambiciosa: reunir en un solo producto formas muy distintas de moverse. Diseñé la primera versión desde cero, dejando sitio para servicios que todavía no existían."
+  descripcion="Caso de estudio de AnyMove: diseñar una plataforma de movilidad antes de que existiera. Contexto, proceso, decisiones, resultados y aprendizajes."
+  superficie="s-bermellon"
+  datos={[
+    ["Rol", "Product Designer, junto a los fundadores"],
+    ["Equipo", "Producto, Marketing e Ingeniería"],
+    ["Alcance", "App nativa para iOS, web y escritorio"],
+    ["Reto", "Una experiencia coherente hoy y con espacio para lo que viniera mañana."],
+    ["Resultado", "Primera versión diseñada desde cero, con sus primeros componentes de Design System."],
+  ]}
+  imagenes={["a1", "a3", "a2", "a4"]}
+  partes={[["intro", "Intro"], ["contexto", "Contexto"], ["investigacion", "Investigación"], ["decision", "La decisión"], ["sistema", "Sistema"], ["pruebas", "Pruebas"], ["aprendizajes", "Aprendizajes"]]}
+  aprendizaje={{
+    antes: "Una primera versión no consiste en encontrar la solución perfecta el primer día.",
+    cita: "Consiste en crear la base adecuada.",
+    despues: "Lo más valioso no fue una pantalla, sino una experiencia y un sistema lo bastante flexibles para evolucionar. Algunos detalles de este proyecto son confidenciales. Si te interesa el tema, hablemos.",
+  }}
+  siguiente={{ ruta: 'es/projects/beelinguapp/', nombre: "Beelinguapp" }}
+>
+<section class="bl es" id="contexto">
+<h2>Contexto</h2><p>AnyMove empezó en secreto, con la misión de crear <b>una plataforma europea de nueva movilidad</b>, cómoda e inclusiva para cualquier persona.</p><p>Diseñar un solo servicio es relativamente sencillo. Diseñar una plataforma que debe acoger muchos es otra cosa: tenía que sentirse igual de clara <b>al alquilar un coche hoy que al usar algo distinto mañana</b>.</p><p class="gq">¿Cómo resolvemos lo de hoy sin cerrar la puerta a lo de mañana?</p></section>
+<section class="bl an">
+<figure class="fg cine"><img src={m('img/m_tesla.webp')} alt="Mujer al volante de un coche eléctrico tocando la pantalla central" width="1024" height="577" loading="lazy"><div class="pie"><span></span><button class="rb" type="button" data-z={m('img/m_tesla.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an" id="investigacion">
+<div class="ca">
+<h2>Empezar con la hoja en blanco</h2><p>Cada suposición había que ponerla en duda.</p></div>
+<ul class="tc">
+<li>
+<h3>Datos</h3>
+<ul>
+<li>Más de 300 alquileres analizados</li>
+<li>Patrones de uso reales</li></ul></li>
+<li>
+<h3>Mercado</h3>
+<ul>
+<li>Comparación con otros productos de movilidad</li>
+<li>Qué funcionaba y qué no</li></ul></li>
+<li>
+<h3>Personas</h3>
+<ul>
+<li>Entrevistas en profundidad</li>
+<li>Qué mueve de verdad cada decisión</li></ul></li></ul></section>
+<section class="bl an">
+<div class="in"><span class="eq">Insight</span>
+<h2>La gente no pensaba en servicios, pensaba en trayectos</h2><p>Nadie se levanta queriendo “movilidad compartida”. Quiere llegar a un sitio. El producto tenía que ordenarse alrededor de eso.</p></div></section>
+<section class="bl so2" id="decision"><div><span class="eq">Solución</span>
+<h2>1. Una pantalla de inicio dividida</h2><p>Las primeras versiones intentaban meter todos los casos de uso en una sola pantalla y agobiaban.</p><p>Después de varias vueltas y pruebas, la dividimos: <b>planificar con tiempo o salir ahora mismo</b>. Dos situaciones distintas, un mismo lenguaje.</p><p><b>La decisión:</b> que la primera pantalla pregunte cuándo te mueves, no qué servicio quieres.</p></div>
+<figure class="fg "><img src={m('img/m_inicio.webp')} alt="Mano con un teléfono que muestra la pantalla de inicio de AnyMove" width="1011" height="1024" loading="lazy"><div class="pie"><figcaption>Reservar con antelación, salir ya o elegir por días.</figcaption><button class="rb" type="button" data-z={m('img/m_inicio.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Solución</span>
+<h2>2. Encontrar un coche cerca</h2><p>El mapa y la lista trabajan juntos: <b>ves qué hay a tu alrededor, a cuántos metros y cuánto cuesta</b>, sin cambiar de pantalla.</p></div>
+<figure class="fg alta"><img src={m('img/m_cerca.webp')} alt="Teléfono con un mapa y la lista de coches cercanos" width="548" height="1024" loading="lazy"><div class="pie"><figcaption>Mapa y lista, la base de la reserva.</figcaption><button class="rb" type="button" data-z={m('img/m_cerca.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Solución</span>
+<h2>3. Abrirlo sin nervios</h2><p>El último paso es el más delicado: estás en la calle, delante del coche. La pantalla comprueba el Bluetooth y la distancia y <b>te dice una sola cosa a la vez</b>.</p></div>
+<figure class="fg alta"><img src={m('img/m_abrir.webp')} alt="Pantalla para abrir el coche con el teléfono" width="400" height="580" loading="lazy"><div class="pie"><figcaption>Dos comprobaciones y un botón.</figcaption><button class="rb" type="button" data-z={m('img/m_abrir.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an" id="sistema">
+<div class="ca">
+<h2>Un producto que pudiera crecer</h2><p>Además de los flujos principales, me centré en ordenar el producto.</p></div>
+<ul class="tc">
+<li>
+<h3>Design System</h3><p>Creé los primeros componentes y sus principios desde cero, para que el producto pudiera crecer sin perder coherencia.</p></li>
+<li>
+<h3>Diseño visual</h3><p>Hice los wireframes y el diseño visual de la web y de la app de escritorio. En iOS seguí las pautas de Apple.</p></li>
+<li>
+<h3>Con Marketing</h3><p>Trabajamos juntos para que el primer uso explicara el valor del producto y tuviera menos fricción.</p></li></ul></section>
+<section class="bl es" id="pruebas">
+<h2>Probar con gente que ya lo usaba</h2><p>Creé una <b>comunidad beta</b> con usuarios existentes y construí prototipos interactivos para las pruebas de usabilidad.</p><p>Cada flujo principal se probó y se ajustó según lo que la gente hacía de verdad, antes de ampliar la plataforma.</p></section>
+</Caso>

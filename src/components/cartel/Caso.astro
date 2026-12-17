@@ -1,0 +1,63 @@
+---
+/** Página de un caso: panel de introducción, contenido, cierre y menú inferior. */
+import CartelLayout from '../../layouts/CartelLayout.astro';
+import { m, r } from '../../lib/cartel';
+import '../../styles/cartel/base.css';
+import '../../styles/cartel/caso.css';
+
+interface Props {
+  nombre: string;
+  subtitulo: string;
+  entrada: string;
+  descripcion: string;
+  /** Color del panel de introducción. */
+  superficie: 's-granate' | 's-rosa' | 's-bermellon' | 's-ambar';
+  datos: [string, string][];
+  imagenes: string[];
+  /** Menú inferior: [id de la sección, texto]. */
+  partes: [string, string][];
+  aprendizaje: { antes: string; cita: string; despues: string };
+  siguiente: { ruta: string; nombre: string };
+}
+const { nombre, subtitulo, entrada, descripcion, superficie, datos, imagenes, partes, aprendizaje, siguiente } = Astro.props;
+const correo = 'lucianareyes@gmail.com';
+---
+
+<CartelLayout title={`${nombre}, caso de Luli Reyes`} description={descripcion}>
+  <header class="ba">
+    <a href={r('es/')} aria-label="Luli Reyes, inicio"><span class="la">Luli Reyes</span><span class="co">LR</span></a>
+    <div><a href={r('es/#proyectos')}>Proyectos</a><a href={r('es/#sobre')}>Sobre mí</a><a href={r('es/#contacto')}>Contacto</a></div>
+  </header>
+  <main>
+    <section class={`it ${superficie}`} id="intro">
+      <div>
+        <div><h1>{nombre}</h1><p class="sb">{subtitulo}</p><p class="le">{entrada}</p></div>
+        <dl class="da">{datos.map(([dato, valor]) => <div><dt>{dato}</dt><dd>{valor}</dd></div>)}</dl>
+      </div>
+      <div class="mo">{imagenes.map((img) => <img src={m(`img/${img}.webp`)} alt="" width="920" height="920" />)}</div>
+    </section>
+    <slot />
+    <section class="ce" id="aprendizajes">
+      <h2>Lo que aprendí</h2>
+      <p>{aprendizaje.antes}</p>
+      <blockquote>{aprendizaje.cita}</blockquote>
+      <p>{aprendizaje.despues}</p>
+      <hr />
+      <div class="ad">
+        <h3>Has llegado al final</h3>
+        <p>Si quieres hablar de este proyecto, o solo saludar, escríbeme.</p>
+        <div><a class="bt" href={`mailto:${correo}`}>{correo}</a><a class="bt" href={r('es/#proyectos')}>Volver a proyectos</a><a class="bt" href={r(siguiente.ruta)}>Siguiente: {siguiente.nombre}</a></div>
+      </div>
+    </section>
+  </main>
+  <nav class="mi" aria-label="Partes del caso">
+    <ol>{partes.map(([id, texto]) => <li><a href={`#${id}`}><span>{texto}</span></a></li>)}</ol>
+  </nav>
+  <dialog aria-label="Imagen ampliada">
+    <div><img alt="" /></div>
+    <button class="rb" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
+  </dialog>
+  <script>
+    import '../../scripts/cartel-caso.js';
+  </script>
+</CartelLayout>

@@ -1,0 +1,52 @@
+---
+import Caso from '../../../components/cartel/Caso.astro';
+import { m } from '../../../lib/cartel';
+---
+
+<Caso
+  nombre="Beelinguapp"
+  subtitulo="Aprender idiomas de una forma que no parece estudiar"
+  entrada="Una app para aprender idiomas leyendo historias, con más de un millón de usuarios. Diseñé el recorrido de aprendizaje y parte de sus ilustraciones para que practicar se pareciera más a leer que a hacer deberes."
+  descripcion="Caso de estudio de Beelinguapp: aprender idiomas de una forma que no parece estudiar. Contexto, proceso, decisiones, resultados y aprendizajes."
+  superficie="s-ambar"
+  datos={[
+    ["Rol", "Product Designer e ilustradora, 2021 a 2022"],
+    ["Equipo", "Dos equipos nativos, iOS y Android"],
+    ["Alcance", "Recorridos de aprendizaje, ilustración y diseño para la retención"],
+    ["Reto", "Mantener claro el progreso sin que la sesión pareciera una tarea escolar."],
+    ["Resultado", "20% más de uso semanal de las tarjetas de vocabulario."],
+  ]}
+  imagenes={["bl1", "bl2", "bl3", "bl4"]}
+  partes={[["intro", "Intro"], ["contexto", "Contexto"], ["insight", "Insight"], ["solucion", "Solución"], ["resultados", "Resultados"], ["aprendizajes", "Aprendizajes"]]}
+  aprendizaje={{
+    antes: "Gustar no basta. La ilustración y la historia tenían que ayudar a entender y a crear hábito.",
+    cita: "La historia no era decoración. Era la razón para volver.",
+    despues: "Cuando el progreso se siente como algo que quieres terminar, la constancia deja de ser un esfuerzo.",
+  }}
+  siguiente={{ ruta: 'es/projects/yoona/', nombre: "Yoona.ai" }}
+>
+<section class="bl es" id="contexto">
+<h2>Contexto</h2><p>Beelinguapp usa <b>textos paralelos</b>: lees una historia en el idioma que aprendes y la tienes al lado en el tuyo. Así se aprende en contexto, como cuando lees un libro que te gusta.</p><p>Las apps de idiomas compiten con el entretenimiento, no solo con otras formas de estudiar. <b>Si una sesión se siente como una obligación, la gente la deja</b>, incluso cuando quiere mejorar.</p><p class="gq">¿Cómo hacemos que practicar se parezca a leer una buena historia?</p></section>
+<section class="bl an">
+<figure class="fg cine"><img src={m('img/b_persona.webp')} alt="Chica con auriculares que estudia en una biblioteca con el móvil y un cuaderno" width="1014" height="669" loading="lazy"><div class="pie"><span></span><button class="rb" type="button" data-z={m('img/b_persona.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an" id="insight">
+<div class="in"><span class="eq">Insight</span>
+<h2>Terminar un capítulo, no aprobar un ejercicio</h2><p>La gente se quedaba más tiempo cuando avanzar se sentía como terminar un capítulo. Las historias ya estaban en la app. Faltaba que dieran forma a todo lo demás.</p></div></section>
+<section class="bl so2" id="solucion"><div><span class="eq">Solución</span>
+<h2>1. Cada sesión, un pasaje</h2><p>Organicé la práctica para que cada sesión se leyera como <b>un trozo corto de una historia</b>: un ritmo amable, el siguiente paso siempre claro y una respuesta que se siente como pasar página.</p></div>
+<figure class="fg "><img src={m('img/b_lectura.webp')} alt="Biblioteca de Beelinguapp y pantalla de lectura en dos idiomas con el texto resaltado" width="1024" height="576" loading="lazy"><div class="pie"><figcaption>La biblioteca y la lectura en dos idiomas.</figcaption><button class="rb" type="button" data-z={m('img/b_lectura.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Solución</span>
+<h2>2. La ilustración explica</h2><p>Creé un sistema de ilustración que <b>ayudaba a entender y a emocionarse</b>. Las imágenes aportan significado dentro de la lección, no decoran a su lado.</p></div>
+<figure class="fg "><img src={m('img/bl4.webp')} alt="Teléfono con una lección ilustrada sobre un panal" width="920" height="920" loading="lazy"><div class="pie"><figcaption>La ilustración abre cada historia.</figcaption><button class="rb" type="button" data-z={m('img/bl4.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Solución</span>
+<h2>3. Volver mañana</h2><p>Pensé cada patrón para <b>crear hábito</b>: menos pasos para empezar, una vuelta que resulta familiar y objetivos a la vista, sin convertir la app en una hoja de ejercicios.</p></div>
+<figure class="fg "><img src={m('img/bl2.webp')} alt="Teléfono con la pantalla de tres aciertos seguidos" width="920" height="920" loading="lazy"><div class="pie"><figcaption>Tres seguidas, y ganas de una más.</figcaption><button class="rb" type="button" data-z={m('img/bl2.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an">
+<div class="ca">
+<h2>Una lección, de principio a fin</h2><p>Un diseño para cada plataforma: Material Design en Android y las pautas de Apple en iOS, con una entrega distinta para cada equipo. Todo lo revisaba <b>en teléfonos reales</b>.</p></div>
+<figure class="fg papel"><img src={m('img/b_leccion.webp')} alt="Cuatro pantallas: resumen de la lección, lectura paralela, pregunta y logro" width="2000" height="872" loading="lazy"><div class="pie"><figcaption>Resumen, lectura, pregunta y logro.</figcaption><button class="rb" type="button" data-z={m('img/b_leccion.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an" id="resultados">
+<div class="ca">
+<h2>Más ganas de volver</h2><p>La app sigue en las tiendas y la versión que diseñamos llegó a producción.</p></div>
+<dl class="ci"><div><dt>20%</dt><dd>más uso semanal de las tarjetas de vocabulario</dd></div><div class=la><dt>+15 días</dt><dd>de retención, en usuarios gratuitos y de pago</dd></div><div><dt>+5 M</dt><dd>de descargas a día de hoy, entre Apple y Android</dd></div></dl></section>
+</Caso>

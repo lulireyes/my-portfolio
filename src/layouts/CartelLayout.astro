@@ -1,0 +1,39 @@
+---
+/** Base de todas las páginas del diseño "cartel" (español). */
+import { withBase } from '../lib/paths';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Superficie del fondo de la página. Vacío para el CV. */
+  superficie?: string;
+}
+const { title, description, superficie = 's-noche' } = Astro.props;
+const origen = (Astro.site?.origin ?? 'https://lulireyes.github.io').replace(/\/$/, '');
+const url = `${origen}${Astro.url.pathname.replace(/\/?$/, '/')}`;
+const imagen = `${origen}${withBase('/og-image.png')}`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2b0711" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Luli Reyes" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagen} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class={superficie}><slot /></body>
+</html>

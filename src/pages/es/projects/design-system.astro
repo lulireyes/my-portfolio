@@ -1,0 +1,72 @@
+---
+import Caso from '../../../components/cartel/Caso.astro';
+import { m } from '../../../lib/cartel';
+---
+
+<Caso
+  nombre="Design System"
+  subtitulo="Escalar un producto empieza por escalar las decisiones"
+  entrada="En Helpling, cada app resolvía las mismas cosas a su manera. Audité las tres, encontré lo que se repetía y lo llevé a una sola librería de componentes."
+  descripcion="Caso de estudio de Design System: escalar un producto empieza por escalar las decisiones. Contexto, proceso, decisiones, resultados y aprendizajes."
+  superficie="s-rosa"
+  datos={[
+    ["Rol", "Senior Product Designer, durante 6 meses"],
+    ["Equipo", "Diseño e ingeniería"],
+    ["Alcance", "Customer App, Partner App y Connect App, en móvil y escritorio"],
+    ["Reto", "Poner orden en un producto que había crecido rápido en varios mercados y equipos."],
+    ["Resultado", "Una sola librería de componentes, con reglas claras y los nombres que ya usaba ingeniería."],
+  ]}
+  imagenes={["ds1", "ds2", "ds3", "ds4"]}
+  partes={[["intro", "Intro"], ["contexto", "Contexto"], ["auditoria", "Auditoría"], ["enfoque", "Enfoque"], ["producto", "Producto"], ["aprendizajes", "Aprendizajes"]]}
+  aprendizaje={{
+    antes: "Construir las bases técnicas es un hito enorme, pero no es el final.",
+    cita: "Crear los componentes es solo la mitad.",
+    despues: "Un sistema no sobrevive solo por la calidad de su diseño. Para que se use de verdad hay que tender puentes entre equipos, compartir la responsabilidad y seguir el ritmo de la empresa.",
+  }}
+  siguiente={{ ruta: 'es/projects/crecimiento/', nombre: "Crecimiento y retención" }}
+>
+<section class="bl es" id="contexto">
+<h2>Contexto</h2><p>El producto había crecido rápido, en varios mercados y con varios equipos. Para una sola acción, como un botón principal, había <b>seis versiones distintas</b>.</p><p>Quise aportar estructura. Lo que empezó como una forma de ordenar mi propio trabajo acabó siendo <b>el primer Design System compartido de la empresa</b>, pensado para que diseño e ingeniería hablaran el mismo idioma.</p><p class="gq">¿Cómo hacemos que tres apps parezcan hechas por las mismas manos?</p></section>
+<section class="bl an" id="auditoria">
+<div class="ca">
+<h2>El producto no estaba roto, pero costaba cada vez más</h2><p>Audité las tres apps, en móvil y escritorio, y quedó claro por qué. Los diseñadores volvían a inventar lo que ya existía y los ingenieros construían versiones un poco distintas de lo mismo.</p></div>
+<dl class="ci"><div><dt>6</dt><dd>versiones del botón principal</dd></div><div><dt>3</dt><dd>librerías de iconos distintas</dd></div><div><dt>0</dt><dd>documentación compartida</dd></div></dl></section>
+<section class="bl an">
+<div class="in"><span class="eq">Insight</span>
+<h2>Nadie tenía una única fuente de verdad</h2><p>Cada pantalla nueva obligaba a decidir otra vez cosas que ya estaban decididas. El problema no era el dibujo, eran las decisiones repetidas.</p></div></section>
+<section class="bl so2" id="enfoque"><div><span class="eq">Enfoque</span>
+<h2>1. Ordenar de lo pequeño a lo grande</h2><p>No esperé a que alguien me lo pidiera. Empecé por organizar mi trabajo y lo fui llevando al resto.</p><p>Usé <b>Atomic Design</b> para estructurar el sistema con lógica: de las piezas más pequeñas a las plantillas completas.</p></div>
+<figure class="fg "><img src={m('img/d_modal.webp')} alt="Componente Modal en Figma con sus capas, propiedades y variantes de botón" width="551" height="381" loading="lazy"><div class="pie"><figcaption>El componente Modal por dentro: capas, propiedades y variantes.</figcaption><button class="rb" type="button" data-z={m('img/d_modal.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Enfoque</span>
+<h2>2. De tres apps a una librería</h2><p>Revisé <b>cada app por separado</b>, distinguiendo siempre móvil y escritorio, para ver qué piezas hacían lo mismo con distinto aspecto.</p><p>Con ese inventario decidí qué se quedaba, qué se unía y qué sobraba, y <b>reconstruí los componentes en una base común</b>.</p></div>
+<figure class="fg "><img src={m('img/ds3.webp')} alt="Piezas de interfaz en tres dimensiones: botones, interruptores y campos" width="920" height="920" loading="lazy"><div class="pie"><figcaption>Las piezas del sistema.</figcaption><button class="rb" type="button" data-z={m('img/ds3.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Enfoque</span>
+<h2>3. Sentar las bases con ingeniería</h2><p>Definí las reglas de <b>tipografía, espaciado y color</b> con Auto Layout y Variants de Figma.</p><p>Desde el primer día respeté <b>los nombres que usaba ingeniería</b>, para que una pieza se llamara igual en el diseño y en el código.</p></div>
+<figure class="fg "><img src={m('img/ds4.webp')} alt="Detalle en tres dimensiones de un componente del sistema" width="920" height="920" loading="lazy"><div class="pie"><figcaption>Una pieza, un nombre, un solo sitio donde cambiarla.</figcaption><button class="rb" type="button" data-z={m('img/ds4.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an" id="producto">
+<div class="ca">
+<h2>El sistema en el producto</h2><p>Elegir a un profesional, reservar una fecha, ver tu panel o pedir ayuda. Pantallas muy distintas que <b>ahora comparten un mismo lenguaje</b>.</p></div>
+<figure class="fg "><img src={m('img/d_pantallas.webp')} alt="Cuatro pantallas de Helpling: proveedores, calendario, panel y ayuda" width="1024" height="439" loading="lazy"><div class="pie"><figcaption>Proveedores, calendario, panel y ayuda.</figcaption><button class="rb" type="button" data-z={m('img/d_pantallas.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an">
+<div class="ca">
+<h2>Qué cambió</h2><p>Una base común para las tres apps.</p></div>
+<ul class="tc">
+<li>
+<h3>Para diseño</h3>
+<ul>
+<li>Una sola librería</li>
+<li>Componentes con variantes</li>
+<li>Reglas escritas</li></ul></li>
+<li>
+<h3>Para ingeniería</h3>
+<ul>
+<li>Los mismos nombres</li>
+<li>Una sola referencia</li>
+<li>Menos versiones de lo mismo</li></ul></li>
+<li>
+<h3>Para quien usa la app</h3>
+<ul>
+<li>Botones que siempre funcionan igual</li>
+<li>Pantallas más coherentes</li>
+<li>Móvil y escritorio alineados</li></ul></li></ul></section>
+</Caso>

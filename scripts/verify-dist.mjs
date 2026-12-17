@@ -49,4 +49,15 @@ if (!journeyOk) {
   fail('Journey section missing Helpling case study link');
 }
 
+// Portfolio en español (diseño cartel): portada, CV, design system y seis casos.
+const paginasEs = [
+  '',
+  'cv',
+  'design-system',
+  ...['resolution-center', 'design-system', 'crecimiento', 'anymove', 'beelinguapp', 'yoona'].map((c) => `projects/${c}`),
+];
+for (const ruta of paginasEs) {
+  if (!fs.existsSync(path.join(dist, 'es', ruta, 'index.html'))) fail(`missing Spanish page es/${ruta}`);
+}
+
 console.log('verify-dist: OK — 4 Work cards (Helpling first) + all case study pages present');

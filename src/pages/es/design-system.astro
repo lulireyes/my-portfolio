@@ -1,0 +1,147 @@
+---
+import CartelLayout from '../../layouts/CartelLayout.astro';
+import { m, r } from '../../lib/cartel';
+import '../../styles/cartel/base.css';
+import '../../styles/cartel/design-system.css';
+---
+
+<CartelLayout title="Design system del portfolio de Luli Reyes" description="Documentación del design system del portfolio de Luli Reyes: tokens de color, letra, espacio y forma, ocho piezas con sus estados, patrones, adaptación a pantallas y una auditoría con lo pendiente.">
+<div class="lay">
+<aside><a href={r('es/')}>Luli<br>Reyes</a><p>Design system<br>Versión 1, diciembre de 2026</p>
+<nav aria-label="Contenido">
+<ol>
+<li><a href="#bases">Bases</a>
+<ul>
+<li><a href="#color">Color</a></li>
+<li><a href="#superficies">Superficies</a></li>
+<li><a href="#letra">Letra</a></li>
+<li><a href="#espacio">Espacio</a></li>
+<li><a href="#forma">Forma</a></li>
+<li><a href="#movimiento">Movimiento</a></li></ul></li>
+<li><a href="#piezas">Piezas</a>
+<ul>
+<li><a href="#boton">Botón</a></li>
+<li><a href="#icono">Icono</a></li>
+<li><a href="#menu">Menú</a></li>
+<li><a href="#panel-de-proyecto">Panel de proyecto</a></li>
+<li><a href="#cifra">Cifra</a></li>
+<li><a href="#testimonio">Testimonio</a></li>
+<li><a href="#retrato">Retrato</a></li>
+<li><a href="#fila-de-trayectoria">Fila de trayectoria</a></li></ul></li>
+<li><a href="#patrones">Patrones</a></li>
+<li><a href="#adaptacion">Adaptación</a></li>
+<li><a href="#auditoria">Auditoría</a></li>
+<li><a href="#pendiente">Hecho y pendiente</a></li></ol></nav></aside>
+<main>
+<h1>Un color manda en cada panel</h1><p class="le">Este es el sistema que sostiene mi portfolio: cinco colores, dos letras y una idea. Cada panel decide su fondo y su tinta, y las piezas que viven dentro se adaptan solas. Está documentado desde el código, con lo que funciona y con lo que falta.</p>
+<ul class="da">
+<li><b>30</b><span>tokens en un solo archivo, todos en uso</span></li>
+<li><b>8</b><span>piezas en la web</span></li>
+<li><b>12,3</b><span>a 1 de contraste en el texto principal</span></li>
+<li><b>85 %</b><span>de los valores salen de un token</span></li></ul>
+<section id="bases">
+<h2>Bases</h2><p>Todo parte de estos valores. No hay grises ni sombras: la profundidad la dan los cambios de color entre paneles.</p>
+<h3 id="color">Color</h3><p>Toca una muestra para copiar su código.</p>
+<ul class="col">
+<li><button type="button" data-h="#2b0711" style="background:#2b0711" aria-label="Copiar Noche, #2b0711"></button><b>Noche</b><code>--noche</code><span class="hx">#2b0711</span><p>Fondo de la página y tinta sobre color.</p></li>
+<li><button type="button" data-h="#571226" style="background:#571226" aria-label="Copiar Granate, #571226"></button><b>Granate</b><code>--granate</code><span class="hx">#571226</span><p>Paneles y líneas sobre la noche.</p></li>
+<li><button type="button" data-h="#ff5738" style="background:#ff5738" aria-label="Copiar Bermellón, #ff5738"></button><b>Bermellón</b><code>--bermellon</code><span class="hx">#ff5738</span><p>Portada, liderazgo y contacto.</p></li>
+<li><button type="button" data-h="#ffc4cc" style="background:#ffc4cc" aria-label="Copiar Rosa, #ffc4cc"></button><b>Rosa</b><code>--rosa</code><span class="hx">#ffc4cc</span><p>Tinta sobre oscuro y contorno del retrato.</p></li>
+<li><button type="button" data-h="#ffb81f" style="background:#ffb81f" aria-label="Copiar Ámbar, #ffb81f"></button><b>Ámbar</b><code>--ambar</code><span class="hx">#ffb81f</span><p>Cifras y el panel de Beelinguapp.</p></li></ul><p class="sr" role="status" id="av"></p>
+<h4>Contraste</h4><div class="sc"><table class="an"><thead><tr><th>Par</th><th>Dónde</th><th>Contraste</th><th>Texto (4,5)</th><th>Titulares (3)</th></tr></thead><tbody><tr><td><span class="pr" style="background:#2b0711;color:#ffc4cc">Aa</span> Rosa sobre noche</td><td>Texto en la página</td><td>12,3 a 1</td><td><span class="ok">Pasa</span></td><td><span class="ok">Pasa</span></td></tr><tr><td><span class="pr" style="background:#571226;color:#ffc4cc">Aa</span> Rosa sobre granate</td><td>Texto en paneles oscuros</td><td>9,2 a 1</td><td><span class="ok">Pasa</span></td><td><span class="ok">Pasa</span></td></tr><tr><td><span class="pr" style="background:#ff5738;color:#2b0711">Aa</span> Noche sobre bermellón</td><td>Texto en portada y contacto</td><td>5,8 a 1</td><td><span class="ok">Pasa</span></td><td><span class="ok">Pasa</span></td></tr><tr><td><span class="pr" style="background:#ffc4cc;color:#2b0711">Aa</span> Noche sobre rosa</td><td>Texto en paneles claros</td><td>12,3 a 1</td><td><span class="ok">Pasa</span></td><td><span class="ok">Pasa</span></td></tr><tr><td><span class="pr" style="background:#ffb81f;color:#2b0711">Aa</span> Noche sobre ámbar</td><td>Texto en el panel ámbar</td><td>10,6 a 1</td><td><span class="ok">Pasa</span></td><td><span class="ok">Pasa</span></td></tr><tr><td><span class="pr" style="background:#571226;color:#ffb81f">Aa</span> Ámbar sobre granate</td><td>Cifras</td><td>8,0 a 1</td><td><span class="ok">Pasa</span></td><td><span class="ok">Pasa</span></td></tr><tr><td><span class="pr" style="background:#2b0711;color:#ff5738">Aa</span> Bermellón sobre noche</td><td>Subtítulos</td><td>5,8 a 1</td><td><span class="ok">Pasa</span></td><td><span class="ok">Pasa</span></td></tr><tr><td><span class="pr" style="background:#ff5738;color:#ffc4cc">Aa</span> Rosa sobre bermellón</td><td>Solo el contorno del retrato</td><td>2,1 a 1</td><td><span class="no">No pasa</span></td><td><span class="no">No pasa</span></td></tr></tbody></table></div><div class="nt"><b>Rosa y bermellón no se usan para texto.</b>Su contraste es de 2,1 a 1. Juntos solo aparecen en el contorno del retrato, que es decorativo.</div>
+<h3 id="superficies">Superficies</h3><p>Es el mecanismo central. Una superficie fija dos valores, <code>--fondo</code> y <code>--tinta</code>, y todo lo que hay dentro los hereda. Por eso el botón de estas cinco muestras es exactamente el mismo.</p><div class="su"><div class="s-noche"><b>.s-noche</b><p>La página. Todo lo que no lleva panel.</p><span class="bt">Ver el caso</span></div><div class="s-granate"><b>.s-granate</b><p>Resolution Center, Yoona y un testimonio.</p><span class="bt">Ver el caso</span></div><div class="s-rosa"><b>.s-rosa</b><p>Design System y un testimonio.</p><span class="bt">Ver el caso</span></div><div class="s-bermellon"><b>.s-bermellon</b><p>Portada, AnyMove, liderazgo y contacto.</p><span class="bt">Ver el caso</span></div><div class="s-ambar"><b>.s-ambar</b><p>Solo Beelinguapp.</p><span class="bt">Ver el caso</span></div></div>
+<h3 id="letra">Letra</h3><p>Dos familias con papeles muy distintos. Big Shoulders 900, siempre en mayúsculas en la web, para lo que tiene que verse desde lejos. Sora para todo lo que hay que leer.</p>
+<ul class="esc">
+<li><div><code>--letra-nota</code><span>Sora 400<br>15 px<br>3 usos</span></div><p class="" style="font-size:min(var(--letra-nota),13vw)">Febrero 2022 – Junio 2022</p></li>
+<li><div><code>--letra-texto</code><span>Sora 400<br>17 px<br>1 uso</span></div><p class="" style="font-size:min(var(--letra-texto),13vw)">Con usuarios reales y con datos, antes de darlo por bueno.</p></li>
+<li><div><code>--letra-texto-l</code><span>Sora 400<br>17 a 20 px<br>2 usos</span></div><p class="" style="font-size:min(var(--letra-texto-l),13vw)">Diseño productos digitales que ponen orden en lo complejo.</p></li>
+<li><div><code>--letra-subtitulo</code><span>Sora 600 y 800<br>20 a 26 px<br>3 usos</span></div><p class="w6" style="font-size:min(var(--letra-subtitulo),13vw)">El diseño es para todos</p></li>
+<li><div><code>--letra-destacado</code><span>Sora 600<br>21 a 34 px<br>3 usos</span></div><p class="w6" style="font-size:min(var(--letra-destacado),13vw)">Siempre me ha dado más curiosidad lo que pasa detrás de escena.</p></li>
+<li><div><code>--titular-s</code><span>Big Shoulders 900<br>36 a 92 px<br>2 usos</span></div><p class="ti" style="font-size:min(var(--titular-s),13vw)">Beelinguapp</p></li>
+<li><div><code>--titular-m</code><span>Big Shoulders 900<br>52 a 138 px<br>5 usos</span></div><p class="ti" style="font-size:min(var(--titular-m),13vw)">Tres apps, un Design System</p></li>
+<li><div><code>--titular-l</code><span>Big Shoulders 900<br>52 a 186 px<br>3 usos</span></div><p class="ti" style="font-size:min(var(--titular-l),13vw)">El diseño empieza con intención</p></li>
+<li><div><code>--titular-xl</code><span>Big Shoulders 900<br>56 a 214 px<br>2 usos</span></div><p class="ti" style="font-size:min(var(--titular-xl),13vw)">Hablemos</p></li></ul><div class="nt"><b>Los tamaños tienen nombre de función, no de medida.</b>Así “titular de proyecto” sigue siendo cierto aunque mañana mida otra cosa.</div>
+<h3 id="espacio">Espacio</h3><p>Cinco pasos fijos para el interior de las piezas y tres medidas que crecen con la pantalla. El número es el valor exacto en la tuya ahora mismo.</p>
+<ul class="esp">
+<li><span><code>--esp-1</code></span><i style="width:var(--esp-1)"></i><output data-t="--esp-1"></output><small>Entre una cifra y su nota. 3 usos</small></li>
+<li><span><code>--esp-2</code></span><i style="width:var(--esp-2)"></i><output data-t="--esp-2"></output><small>Entre título y texto. 5 usos</small></li>
+<li><span><code>--esp-3</code></span><i style="width:var(--esp-3)"></i><output data-t="--esp-3"></output><small>Entre una foto y su nombre. 2 usos</small></li>
+<li><span><code>--esp-4</code></span><i style="width:var(--esp-4)"></i><output data-t="--esp-4"></output><small>Entre texto y botón. 8 usos</small></li>
+<li><span><code>--esp-5</code></span><i style="width:var(--esp-5)"></i><output data-t="--esp-5"></output><small>Entre bloques dentro de un panel. 7 usos</small></li>
+<li><span><code>--margen</code></span><i style="width:var(--margen)"></i><output data-t="--margen"></output><small>Entre paneles y contra la pantalla. 15 usos</small></li>
+<li><span><code>--aire</code></span><i style="width:var(--aire)"></i><output data-t="--aire"></output><small>Relleno de los paneles. 22 usos</small></li>
+<li><span><code>--seccion</code></span><i style="width:var(--seccion)"></i><output data-t="--seccion"></output><small>Entre secciones. 2 usos</small></li></ul>
+<h3 id="forma">Forma</h3><p>Tres radios. Cuanto más grande es la pieza, más redonda es la esquina. Los controles son siempre una cápsula.</p>
+<ul class="rad">
+<li><i style="border-radius:var(--radio) 0 0 0"></i><code>--radio</code><output data-t="--radio"></output><p>Paneles y retratos.</p></li>
+<li><i style="border-radius:var(--radio-foto) 0 0 0"></i><code>--radio-foto</code><output data-t="--radio-foto"></output><p>Fotos de los casos.</p></li>
+<li><i style="border-radius:var(--radio-control) 0 0 0"></i><code>--radio-control</code><output data-t="--radio-control"></output><p>Botones y menú.</p></li></ul>
+<h3 id="movimiento">Movimiento</h3><div class="sc"><table class="an"><thead><tr><th>Token</th><th>Valor</th><th>Para qué</th><th>Usos</th></tr></thead><tbody><tr><td><code>--rapido</code></td><td>.2s</td><td>Respuesta al cursor</td><td>5</td></tr><tr><td><code>--entrada</code></td><td>.9s</td><td>Entrada de la portada</td><td>2</td></tr><tr><td><code>--curva</code></td><td>cubic-bezier(.2,.9,.2,1)</td><td>Todas las entradas</td><td>2</td></tr></tbody></table></div><p style="margin-top:18px">La portada entra una sola vez. Si la persona ha pedido menos movimiento en su dispositivo, todas las animaciones y transiciones se apagan.</p></section>
+<section id="piezas">
+<h2>Piezas</h2><p>Ocho piezas. Debajo de cada una, cuándo usarla y qué cuidar.</p>
+<h3 id="boton">Botón <code>.bt</code></h3><p>La acción principal de cada bloque. Una cápsula de 48 px de alto con borde de 2 px. No tiene variantes de color porque toma la tinta de la superficie.</p>
+<div class="cj"><div class="cb"><span>.bt</span><span>.s-rosa</span></div><div class="cc s-rosa"><span class="es"><span class="bt">Ver el caso</span>Normal</span><span class="es"><span class="bt hv">Ver el caso</span>Cursor encima</span><span class="es"><span class="bt fo">Ver el caso</span>Teclado</span></div></div><div class="cj"><div class="cb"><span>.bt</span><span>.s-granate</span></div><div class="cc s-granate"><span class="es"><span class="bt">Ver el caso</span>Normal</span><span class="es"><span class="bt hv">Ver el caso</span>Cursor encima</span><span class="es"><span class="bt fo">Ver el caso</span>Teclado</span></div></div>
+<div class="sc"><table class=""><thead><tr><th>Úsalo para</th><th>No lo uses para</th></tr></thead><tbody><tr><td>Ir a un caso o a otra página</td><td>Moverse dentro de la página: para eso está el menú</td></tr><tr><td>Una acción por panel. En contacto, las cuatro tienen el mismo peso</td><td>Enlaces dentro de un texto</td></tr></tbody></table></div>
+<h3 id="icono">Icono <code>.ic a</code></h3><p>Un círculo de 48 px con un solo dibujo. Siempre lleva nombre para lectores de pantalla, porque el dibujo solo no basta.</p><div class="cj"><div class="cb"><span>.ic a</span><span>48 × 48 px</span></div><div class="cc s-bermellon"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.980 3.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM3 9.800h4V21H3zM9.600 9.800h3.800v1.600c.6-1 1.900-1.900 3.800-1.900 4 0 4.800 2.500 4.800 5.900V21h-4v-5c0-1.400 0-3-1.900-3s-2.300 1.400-2.300 2.900V21H9.600z"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v14l5.600-5.600L20 12.800 12 20.800 4 12.800l1.400-1.400L11 17z"/></svg></span></div></div>
+<h3 id="menu">Menú <code>nav a</code></h3><p>Se queda arriba al bajar. El fondo marca la sección en la que estás.</p><div class="cj"><div class="cb"><span>nav a</span><span>44 px de alto</span></div><div class="cc s-noche"><span class="pl" style="background:var(--granate)">Proyectos</span><span class="pl">Sobre mí</span><span class="pl">CV</span><span class="pl">Contacto</span></div></div>
+<h3 id="panel-de-proyecto">Panel de proyecto <code>.pa</code></h3><p>La pieza más importante. A la izquierda, el título y la historia. A la derecha, cuatro fotos. El color cambia con la superficie y nada más.</p><div class="cj"><div class="cb"><span>.pa.s-granate</span><span>4 fotos cuadradas</span></div><div class="cc s-granate"><div class="mini"><div><p class="t">Cuando los dos creen tener razón</p><span class="bt">Ver el caso</span></div><div class="m"><img src={m('img/rc1.webp')} alt=""><img src={m('img/rc2.webp')} alt=""><img src={m('img/rc3.webp')} alt=""><img src={m('img/rc4.webp')} alt=""></div></div></div></div><h4>Para añadir un proyecto nuevo</h4><pre tabindex="0"><code style="background:none;padding:0;color:inherit">&lt;article class="pa s-granate"&gt;
+  &lt;div class="tx"&gt;
+    &lt;h3&gt;Título que cuenta qué pasó&lt;/h3&gt;
+    &lt;div&gt;
+      &lt;h4&gt;Empresa, proyecto&lt;/h4&gt;
+      &lt;p&gt;Qué pasaba, qué hice y qué cambió.&lt;/p&gt;
+      &lt;a class="bt" href="..."&gt;Ver el caso&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="mo"&gt;
+    &lt;img src="1.webp" alt="" loading="lazy"&gt; × 4
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+<h3 id="cifra">Cifra <code>.nu</code></h3><p>Un número grande con su explicación. Solo entra si el dato es real y se puede explicar en una entrevista.</p><div class="cj"><div class="cb"><span>.nu</span><span>--ambar</span></div><div class="cc s-granate"><div><span class="cf">35%</span><p>menos coste operativo en Alemania</p></div><div><span class="cf">91%</span><p>eligió el autoservicio</p></div></div></div>
+<h3 id="testimonio">Testimonio <code>.te figure</code></h3><p>Primero la cita, después la cara, el nombre y el cargo. La foto es un círculo de 64 px.</p><div class="cj"><div class="cb"><span>.te figure</span><span>foto 64 × 64 px</span></div><div class="cc s-rosa"><div><p class="w6" style="font-size:var(--letra-subtitulo);line-height:1.450;margin-bottom:20px">“Fue reflexiva, colaborativa y un verdadero placer para trabajar.”</p><div style="display:flex;gap:16px;align-items:center;line-height:1.450"><img src={m('img/anil.webp')} alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none"><span><b>Anil Ravindrakumar</b><br>Gerente sénior de producto en Groover</span></div></div></div></div>
+<h3 id="retrato">Retrato <code>.he img</code></h3><p>En blanco y negro, recortado y con un contorno rosa que lo separa del fondo.</p><div class="cj"><div class="cb"><span>.he img</span><span>.s-bermellon</span></div><div class="cc re s-bermellon"><p>Apoya siempre en un borde. Puede pisar las letras del nombre, pero el nombre se tiene que seguir leyendo.</p><img src={m('img/luli.webp')} alt="Retrato de Luli Reyes con contorno rosa" loading="lazy"></div></div>
+<h3 id="fila-de-trayectoria">Fila de trayectoria <code>.jo li</code></h3><p>Empresa, papel y fechas en una línea. Al pasar el cursor, la empresa cambia a bermellón.</p><div class="cj"><div class="cb"><span>.jo li</span><span>--titular-s</span></div><div class="cc s-noche"><div style="display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline;width:100%"><span style="font:900 var(--titular-s)/.9 Gig;text-transform:uppercase">Helpling</span><span><b>Diseñadora de Producto, y Sénior desde 2023</b></span><span style="margin-left:auto">2022 – 2025</span></div></div></div></section>
+<section id="patrones">
+<h2>Patrones</h2><p>Decisiones que se repiten y que no son una pieza.</p>
+<h3>El nombre llena la portada</h3><p>El tamaño depende del ancho del panel, no de la ventana. Así “Luli Reyes” ocupa siempre la línea entera. En pantallas verticales el texto va debajo del nombre y la foto ocupa lo que queda, apoyada abajo.</p>
+<h3>Los proyectos se apilan</h3><p>En pantallas de más de 1000 px de ancho y 740 de alto, cada panel se queda fijo y el siguiente lo tapa. En el resto se leen uno detrás de otro, porque el contenido no cabría entero.</p>
+<h3>Dirección de arte de las fotos</h3><p>Cada caso es un decorado con su propio color y su propia luz. Las pantallas son las del producto. Cuando el original no tenía calidad suficiente, la pantalla se ha vuelto a dibujar.</p>
+<div class="si"><div><h4>Sí</h4>
+<ul>
+<li>Un color de ambiente por caso</li>
+<li>Una luz principal y otra de color que dibuja el borde</li>
+<li>Alternar plano general, detalle y objeto</li></ul></div><div><h4>No</h4>
+<ul>
+<li>Capturas planas sobre fondo negro</li>
+<li>Dos casos con el mismo decorado</li>
+<li>Pantallas que no existieron</li></ul></div></div>
+<h3>Cómo se escribe</h3><p>El titular cuenta qué pasó y se entiende sin leer nada más. El texto sigue siempre el mismo orden: qué pasaba, qué hice y qué cambió. Sin jerga si hay una palabra normal.</p>
+<h3>Accesibilidad</h3><p>Todo se puede recorrer con el teclado y el foco se ve sobre cualquier superficie, porque usa su tinta. Las fotos de los casos son decorativas y no se leen en voz alta: lo que cuentan ya está en el texto.</p></section>
+<section id="adaptacion">
+<h2>Adaptación</h2><p>Los tamaños de letra y los espacios crecen solos con la pantalla. Estos son los únicos saltos.</p><div class="sc"><table class=""><thead><tr><th>Cuándo</th><th>Qué cambia</th></tr></thead><tbody><tr><td>Hasta 420 px</td><td>La filosofía pasa a una columna</td></tr><tr><td>Hasta 560 px</td><td>El menú se estrecha y la flecha de portada crece</td></tr><tr><td>Hasta 700 px</td><td>Los paneles pasan a una columna, con las fotos debajo</td></tr><tr><td>Hasta 900 px</td><td>La filosofía pasa a dos columnas y la trayectoria se compacta</td></tr><tr><td>Desde 1000 px, con 740 de alto</td><td>Los proyectos se apilan al bajar</td></tr><tr><td>Portada más alta que ancha</td><td>El texto pasa debajo del nombre y la foto se apoya abajo a la izquierda</td></tr><tr><td>Menos movimiento</td><td>Se apagan las animaciones</td></tr></tbody></table></div></section>
+<section id="auditoria">
+<h2>Auditoría</h2><p>Contado sobre el código de la portada: cuántas veces se usa un token y cuántas queda un valor escrito a mano.</p>
+<ul class="au" style="margin-top:28px">
+<li><span>Color</span><i><b style="width:95%"></b></i><span>95 %</span></li>
+<li><span>Tamaño de letra</span><i><b style="width:77%"></b></i><span>77 %</span></li>
+<li><span>Espacio</span><i><b style="width:82%"></b></i><span>82 %</span></li>
+<li><span>Forma</span><i><b style="width:100%"></b></i><span>100 %</span></li>
+<li><span>Movimiento</span><i><b style="width:90%"></b></i><span>90 %</span></li></ul><div class="sc"><table class="an"><thead><tr><th>Categoría</th><th>Tokens</th><th>Veces que se usan</th><th>Valores a mano</th></tr></thead><tbody><tr><td>Color</td><td>5</td><td>21</td><td>1</td></tr><tr><td>Tamaño de letra</td><td>9</td><td>24</td><td>7</td></tr><tr><td>Espacio</td><td>8</td><td>64</td><td>14</td></tr><tr><td>Forma</td><td>5</td><td>15</td><td>0</td></tr><tr><td>Movimiento</td><td>3</td><td>9</td><td>1</td></tr></tbody></table></div><div class="nt"><b>Qué hay detrás de los valores a mano.</b>El nombre de la portada y “Hablemos” dependen del ancho de su panel, así que no pueden salir de la escala. El resto son ajustes de una sola vez.</div></section>
+<section id="pendiente">
+<h2>Hecho y pendiente</h2><p>Un sistema honesto también dice lo que le falta.</p><div class="si"><div><h4>Hecho</h4>
+<ul>
+<li>Los tamaños de letra pasaron de veintidós valores sueltos a una escala de nueve</li>
+<li>Los colores de cada panel salen de cinco superficies</li>
+<li>Un solo botón, sin variantes</li>
+<li>Las seis páginas de los casos usan los mismos tokens y superficies</li>
+<li>Todos los pares de texto pasan el contraste mínimo</li></ul></div><div><h4>Pendiente</h4>
+<ul>
+<li>Versión en inglés y en alemán</li>
+<li>Reunir los saltos de pantalla en una sola lista</li>
+<li>Probar la web con lectores de pantalla</li></ul></div></div><p style="margin-top:44px"><a class="bt" href={r('es/')}>Volver al portfolio</a></p></section></main></div>
+<script is:inline>
+{const o=[...document.querySelectorAll('[data-t]')],p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;height:0;max-width:none';document.body.append(p);const f=()=>o.forEach(x=>{p.style.width=`var(${x.dataset.t})`;x.textContent=Math.round(p.getBoundingClientRect().width)+' px'});f();addEventListener('resize',f);
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=async()=>{const h=b.dataset.h,s=b.parentNode.querySelector('.hx');let t='Copiado';try{await navigator.clipboard.writeText(h)}catch{t='No se pudo copiar'}s.textContent=t;document.getElementById('av').textContent=t+' '+h;setTimeout(()=>s.textContent=h,1400)});
+const L=[...document.querySelectorAll('aside nav a')],T=L.map(a=>document.getElementById(a.hash.slice(1))),y=()=>{let k=-1;T.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<innerHeight*.35)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k))};addEventListener('scroll',y,{passive:true});y()}
+</script>
+</CartelLayout>

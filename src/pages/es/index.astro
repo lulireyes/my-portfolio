@@ -1,14 +1,82 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import HomePage from '../../components/HomePage.astro';
-import { getSite } from '../../lib/site';
-import { t } from '../../lib/i18n';
-import '../../styles/global.css';
-
-const locale = 'es' as const;
-const site = getSite(locale);
+import CartelLayout from '../../layouts/CartelLayout.astro';
+import { m, r } from '../../lib/cartel';
+import '../../styles/cartel/base.css';
+import '../../styles/cartel/inicio.css';
 ---
 
-<BaseLayout title={site.seo.title} description={site.seo.description} lang={t(locale).htmlLang}>
-  <HomePage locale={locale} />
-</BaseLayout>
+<CartelLayout title="Luli Reyes, product designer en Valencia" description="Portfolio de Luli Reyes. Diseño productos digitales que ponen orden en lo complejo: marketplaces, movilidad, EdTech y design systems.">
+<section class="he s-bermellon" id="top"><div class="po">
+<h1>Luli Reyes</h1><img src={m('img/luli.webp')} alt="Retrato de Luli Reyes" width="1015" height="1025">
+<div><p class="a">Diseño productos digitales que ponen orden en lo complejo.<span class="mas"> Ayudo a los equipos a convertir sistemas enredados en experiencias claras y útiles.</span><span class="ic"><a href="https://www.linkedin.com/in/lucianareyes" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.8h4V21H3zM9.6 9.8h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.8 2.5 4.8 5.9V21h-4v-5c0-1.4 0-3-1.9-3s-2.3 1.4-2.3 2.9V21h-4.2z"/></svg></a><a href="https://github.com/lulireyes" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700.6.7 1 1.600 1 2.700 0 3.900-2.300 4.700-4.600 5 .4.3.7.9.7 1.900V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a></span></p>
+<p class="b">Marketplaces, movilidad, EdTech y design systems.<span class="ic"><a href="#proyectos" aria-label="Ver proyectos"><svg viewBox="0 0 24 24"><path d="M11 3h2v14l5.600-5.600L20 12.800 12 20.800 4 12.800l1.400-1.400L11 17z"/></svg></a></span></p></div></div></section>
+<nav aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+<main>
+<section class="lo" id="proyectos">
+<h2>Proyectos</h2></section><div>
+<article class="pa s-granate"><div class="tx">
+<h3>Cuando los dos creen tener razón</h3><div><h4>Helpling, Resolution Center</h4><p>Un limpiador no llega. O la factura no cuadra. Antes, cada queja la resolvía una persona del equipo. Diseñé un espacio donde las dos partes cuentan su versión, siguen su caso y casi siempre lo cierran sin esperar a nadie.</p>
+<dl class="nu"><div><dt>35%</dt><dd>menos coste operativo en Alemania</dd></div><div><dt>91%</dt><dd>eligió el autoservicio</dd></div></dl><a class="bt" href={r('es/projects/resolution-center/')}>Ver el caso</a></div></div><div class="mo"><img src={m('img/rc1.webp')} alt="" class="i-rc1" loading="lazy"><img src={m('img/rc2.webp')} alt="" class="i-rc2" loading="lazy"><img src={m('img/rc3.webp')} alt="" class="i-rc3" loading="lazy"><img src={m('img/rc4.webp')} alt="" class="i-rc4" loading="lazy"></div></article>
+<article class="pa s-rosa"><div class="tx">
+<h3>Tres apps, un Design System</h3><div><h4>Helpling, Design System</h4><p>Cada pantalla se dibujaba a su manera: había seis botones distintos para hacer lo mismo y nada escrito. Audité las tres apps de la empresa, pantalla por pantalla, y las llevé a una sola librería de componentes, con reglas claras y los mismos nombres que usaba ingeniería.</p><a class="bt" href={r('es/projects/design-system/')}>Ver el caso</a></div></div><div class="mo"><img src={m('img/ds1.webp')} alt="" class="i-ds1" loading="lazy"><img src={m('img/ds2.webp')} alt="" class="i-ds2" loading="lazy"><img src={m('img/ds3.webp')} alt="" class="i-ds3" loading="lazy"><img src={m('img/ds4.webp')} alt="" class="i-ds4" loading="lazy"></div></article>
+<article class="pa s-granate"><div class="tx">
+<h3>Explicar mejor para vender más</h3><div><h4>Helpling, Crecimiento y retención</h4><p>Mucha gente empezaba a reservar y lo dejaba a medias porque no entendía cómo funcionaba el servicio. Probé varias ideas con usuarios y ganó la más sencilla: explicarlo en cuatro pasos cortos, justo antes de reservar.</p>
+<dl class="nu"><div><dt>15%</dt><dd>más de conversión</dd></div><div><dt>+90%</dt><dd>de satisfacción</dd></div></dl><a class="bt" href={r('es/projects/crecimiento/')}>Ver el caso</a></div></div><div class="mo"><img src={m('img/gr1.webp')} alt="" class="i-gr1" loading="lazy"><img src={m('img/gr2.webp')} alt="" class="i-gr2" loading="lazy"><img src={m('img/gr3.webp')} alt="" class="i-gr3" loading="lazy"><img src={m('img/gr4.webp')} alt="" class="i-gr4" loading="lazy"></div></article>
+<article class="pa s-bermellon"><div class="tx">
+<h3>Moverse por la ciudad</h3><div><h4>AnyMove, Movilidad eléctrica</h4><p>La gente no piensa en servicios, piensa en trayectos. Con esa idea diseñé la app desde cero, junto con los primeros componentes de su Design System, y dejé sitio para los servicios que vinieran después.</p><a class="bt" href={r('es/projects/anymove/')}>Ver el caso</a></div></div><div class="mo"><img src={m('img/a1.webp')} alt="" class="i-a1" loading="lazy"><img src={m('img/a3.webp')} alt="" class="i-a3" loading="lazy"><img src={m('img/a2.webp')} alt="" class="i-a2" loading="lazy"><img src={m('img/a4.webp')} alt="" class="i-a4" loading="lazy"></div></article>
+<article class="pa s-ambar"><div class="tx">
+<h3>Aprender idiomas leyendo historias</h3><div><h4>Beelinguapp, EdTech</h4><p>Una app con más de un millón de usuarios. Cuando avanzar se sentía como terminar un capítulo, y no como aprobar un ejercicio, la gente volvía. Diseñé ese recorrido y parte de sus ilustraciones.</p><a class="bt" href={r('es/projects/beelinguapp/')}>Ver el caso</a></div></div><div class="mo"><img src={m('img/bl1.webp')} alt="" class="i-bl1" loading="lazy"><img src={m('img/bl2.webp')} alt="" class="i-bl2" loading="lazy"><img src={m('img/bl3.webp')} alt="" class="i-bl3" loading="lazy"><img src={m('img/bl4.webp')} alt="" class="i-bl4" loading="lazy"></div></article>
+<article class="pa s-granate"><div class="tx">
+<h3>Diseñar ropa con inteligencia artificial</h3><div><h4>Yoona.ai, IA para moda</h4><p>Los equipos de moda no querían aprender otra herramienta, querían seguir creando a su manera. Rediseñé la web y la app de escritorio para que la IA trabajara a su ritmo.</p><a class="bt" href={r('es/projects/yoona/')}>Ver el caso</a></div></div><div class="mo"><img src={m('img/yo2.webp')} alt="" class="i-yo2" loading="lazy"><img src={m('img/yo1.webp')} alt="" class="i-yo1" loading="lazy"><img src={m('img/yo3.webp')} alt="" class="i-yo3" loading="lazy"><img src={m('img/yo4.webp')} alt="" class="i-yo4" loading="lazy"></div></article></div>
+<section class="fi">
+<h2>El diseño empieza con intención</h2><p class="fp">Antes de dibujar una pantalla quiero saber para quién es, qué problema resuelve y cómo debería sentirse. Con eso claro, cada decisión tiene un motivo.</p>
+<ul>
+<li><h4>El diseño es para todos</h4><p>Pienso en quién lo va a usar, dónde y con qué dificultades. La accesibilidad entra en el primer boceto, no en la última revisión.</p></li>
+<li><h4>El diseño es estrategia</h4><p>Busco el punto en el que se encuentran lo que la gente necesita y lo que el negocio quiere lograr. Ahí decido qué merece la pena diseñar.</p></li>
+<li><h4>El diseño es colaboración</h4><p>Los mejores productos nacen de miradas distintas. Trabajo con producto, ingeniería y datos desde el principio, no solo en la entrega.</p></li>
+<li><h4>El diseño necesita evidencia</h4><p>Una idea es un punto de partida, no una respuesta. La pruebo con usuarios y con datos, y cambio de opinión cuando hace falta.</p></li></ul></section>
+<section class="so" id="sobre">
+<h2>Sobre mí</h2>
+<div class="fs"><img src={m('img/luli-gafas.webp')} width="928" height="1139" alt="Luli sonriendo al sol, con gafas naranjas" loading="lazy"></div>
+<div class="bi"><p>Siempre me ha dado más curiosidad lo que pasa detrás de escena que lo que termina en la pantalla.</p>
+<p>Esa curiosidad me llevó primero a Buenos Aires, donde estudié y me especialicé en dirección de arte. Le siguieron diez años de producción de vídeo, dirección de arte y edición, en cine, televisión, publicidad y videoclips. Disfruté cada minuto.</p>
+<p>Luego me mudé a Berlín y entré en una plataforma de streaming como Content Manager. Ahí descubrí mi fascinación por el comportamiento de las personas y por cómo se diseñan las interfaces para resolver problemas reales. Lo que empezó como una curiosidad paralela se convirtió en horas de UX/UI autodidacta, hasta que me di cuenta de que prefería hacer eso antes que cualquier otra cosa.</p>
+<p>Desde hace 7 años diseño productos para personas en Alemania, Singapur y más allá: plataformas de servicios, movilidad, EdTech y marketplaces. He creado dos design systems. Es la misma curiosidad de siempre, solo que en otra pantalla.</p>
+<p>Del cine me quedó pensar en historias, cuidar los detalles y unir a gente muy distinta alrededor de una idea.</p>
+<p>Fuera del trabajo me encanta descubrir lugares nuevos, invitar amigos a cenar, los juegos de mesa y, desde que vivo en Valencia, el pádel. También soy mamá, probablemente el rol más exigente y gratificante que he tenido.</p></div></section>
+<section class="cr"><div class="s-bermellon"><p>Soy muchas cosas, pero una no se puede negar:</p>
+<h2>Me encanta empoderar a otros</h2></div></section>
+<section class="te" aria-label="Testimonios">
+<figure class="s-granate">
+<blockquote>“Luli es una colaboradora fantástica. Lideró entrevistas con usuarios con una curiosidad genuina y desarrolló una profunda empatía por nuestros usuarios, que se reflejaba con claridad en sus diseños. Fue reflexiva, colaborativa y un verdadero placer para trabajar.”</blockquote><figcaption><img src={m('img/anil.webp')} alt="" width="64" height="64"><span><b>Anil Ravindrakumar</b><br>Gerente sénior de producto en Groover</span></figcaption></figure>
+<figure class="s-rosa">
+<blockquote>“Luli es una fuerza de la naturaleza. Siempre está llena de energía y lista no solo para proponer una idea nueva, sino también para hacerla realidad. Con ella aprendí no solo a resolver cualquier problema que interfiriera con nuestros planes, sino incluso a hacerlo con optimismo y positividad. La recomiendo para cuando necesites un miembro del equipo competente, motivado y proactivo.”</blockquote><figcaption><img src={m('img/madda.webp')} alt="" width="64" height="64"><span><b>Maddalena Zampitelli</b><br>Mentora de diseño en Apple Academy</span></figcaption></figure></section>
+<section class="jo">
+<h2>Trayectoria</h2>
+<ul>
+<li>
+<h3>Independiente</h3><p><b>Senior Product Designer</b><br>Diseño y construyo productos digitales de principio a fin, del concepto al prototipo funcional. Prototipo en código con agentes de IA como Claude y Cursor.</p><span>2026 – hoy</span></li>
+<li>
+<h3>ADPList</h3><p><b>Mentora de Product Design</b><br>Sesiones individuales con diseñadores sobre portfolio y carrera.</p><span>2026 – hoy</span></li>
+<li>
+<h3>Helpling</h3><p><b>Diseñadora de Producto, y Sénior desde 2023</b><br>Lideré el diseño de producto en las apps de Cliente y Partner en Alemania y Singapur, desde flujos de servicio complejos y el Design System 1.0 hasta experimentos de growth que redujeron los costes de disputas y aumentaron la conversión un 15%.</p><span>2022 – 2025</span></li>
+<li>
+<h3>AnyMove</h3><p><b>Diseñadora de Producto</b><br>Diseñé una base de producto flexible para una plataforma de movilidad europea en modo stealth: un MVP en web y escritorio, además del primer Design System, pensado para crecer más allá de su primer servicio.</p><span>2022</span></li>
+<li>
+<h3>Beelinguapp</h3><p><b>Diseñadora de Producto e Ilustradora</b><br>Di forma a los flujos de aprendizaje y a la ilustración de una app EdTech con más de 1M de usuarios, haciendo que practicar un idioma se sintiera más como leer una historia que como memorizar tarjetas.</p><span>2021 – 2022</span></li>
+<li>
+<h3>Skoove</h3><p><b>Diseñadora</b><br>Diseñé superficies de producto para una app interactiva de aprendizaje de piano, centrándome en flujos de práctica claros y en un feedback visual motivador para estudiantes autodidactas.</p><span>2021</span></li>
+<li>
+<h3>yoona.ai</h3><p><b>Diseñadora de Producto</b><br>Lideré el rediseño integral de una plataforma B2B de moda deep tech, unificando web y escritorio para que los flujos de IA, producción 3D y Metaverso resultaran intuitivos, con un MVP hoy en producción.</p><span>2020</span></li>
+<li>
+<h3>Mello</h3><p><b>Diseñadora UX/UI</b><br>Diseñé la UX/UI de un producto en etapa temprana, convirtiendo requisitos difusos en flujos claros e interfaces accesibles que facilitaron una iteración rápida.</p><span>2020</span></li>
+<li>
+<h3>PANTAFLIX</h3><p><b>Content Manager</b><br>Gestioné el contenido de una plataforma de VoD alemana, uniendo el oficio de contar historias con la operación de producto digital antes de pasar por completo al diseño de producto.</p><span>2017 – 2019</span></li></ul></section>
+<section class="sy"><a class="s-rosa" href={r('es/design-system/')}><div>
+<h2>Esta web tiene su design system</h2><p>Colores, tipografías, medidas y componentes, con las reglas para usarlos.</p><span class="bt">Ver el design system</span></div><div class="mu" aria-hidden="true"><i style="background:var(--bermellon)">A</i><i style="background:var(--noche);color:var(--rosa)">a</i><i style="background:var(--ambar)"></i><i style="background:var(--granate)"></i><i style="background:var(--granate);border-radius:50%"></i><i style="background:var(--ambar);color:var(--noche)">35</i><i style="background:var(--bermellon);border-radius:50%"></i><i style="background:var(--noche);color:var(--ambar)">&amp;</i></div></a></section></main>
+<footer id="contacto" class="s-bermellon"><p class="bu">¿Buscas product designer?</p>
+<h2>Hablemos</h2><div class="fo"><a class="ma" href="mailto:lucianareyes@gmail.com">lucianareyes@gmail.com</a><div><a class="bt" href={r('es/cv/')}>Currículum</a><a class="bt" href={r('es/design-system/')}>Design system</a><a class="bt" href="https://www.linkedin.com/in/lucianareyes" target="_blank" rel="noopener">LinkedIn</a><a class="bt" href="https://github.com/lulireyes" target="_blank" rel="noopener">GitHub</a></div></div><p class="pi">Diseñado y hecho en Valencia por Luli Reyes, 2026.</p></footer>
+<script is:inline>
+{const s=[['proyectos','#proyectos'],['sobre','#sobre'],['contacto','#contacto']],f=()=>{let c='';for(const[i,h]of s)if(document.getElementById(i).getBoundingClientRect().top<innerHeight*.5)c=h;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===c))};addEventListener('scroll',f,{passive:true});f()}
+</script>
+</CartelLayout>
