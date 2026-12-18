@@ -49,12 +49,12 @@ if (!journeyOk) {
   fail('Journey section missing Helpling case study link');
 }
 
-// Portfolio en español (diseño cartel): portada, CV, design system y seis casos.
+// Portfolio en español (diseño cartel): portada, CV, design system caso de Helpling con tres capítulos y tres casos más.
 const paginasEs = [
   '',
   'cv',
   'design-system',
-  ...['resolution-center', 'design-system', 'crecimiento', 'anymove', 'beelinguapp', 'yoona'].map((c) => `projects/${c}`),
+  ...['helpling', 'resolution-center', 'design-system', 'crecimiento', 'anymove', 'beelinguapp', 'yoona'].map((c) => `projects/${c}`),
 ];
 for (const ruta of paginasEs) {
   if (!fs.existsSync(path.join(dist, 'es', ruta, 'index.html'))) fail(`missing Spanish page es/${ruta}`);

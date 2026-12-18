@@ -1,72 +1,16 @@
 ---
-import Caso from '../../../components/cartel/Caso.astro';
-import { m } from '../../../lib/cartel';
+/** Dirección antigua: ahora es un capítulo del caso de Helpling. */
+import { r } from '../../../lib/cartel';
+const destino = r('es/projects/helpling/') + '#cap3';
 ---
 
-<Caso
-  nombre="Crecimiento y retención"
-  subtitulo="Una explicación a tiempo, un 15% más de conversión"
-  entrada="Mucha gente empezaba a reservar en Helpling y lo dejaba a medias. No faltaba una función: faltaba entender cómo funcionaba el servicio."
-  descripcion="Caso de estudio de Crecimiento y retención: una explicación a tiempo, un 15% más de conversión. Contexto, proceso, decisiones, resultados y aprendizajes."
-  superficie="s-granate"
-  datos={[
-    ["Rol", "Senior Product Designer de crecimiento y retención"],
-    ["Equipo", "Producto, Datos, Ingeniería, Marketing y Operaciones"],
-    ["Alcance", "Alemania y Singapur, con pruebas A/B cada semana"],
-    ["Reto", "Dar a la gente el contexto justo para seguir adelante, sin frenar la reserva."],
-    ["Resultado", "15% más de conversión y más de un 90% de satisfacción."],
-  ]}
-  imagenes={["gr1", "gr2", "gr3", "gr4"]}
-  partes={[["intro", "Intro"], ["contexto", "El problema"], ["proceso", "Proceso"], ["opciones", "Opciones"], ["solucion", "Solución"], ["resultados", "Resultados"], ["aprendizajes", "Aprendizajes"]]}
-  aprendizaje={{
-    antes: "Los números dicen dónde se va la gente. Las conversaciones dicen por qué.",
-    cita: "El abandono parecía de conversión. Por debajo, era de claridad.",
-    despues: "Probar cada semana no sirve de mucho si no sabes qué pregunta estás haciendo. Primero entender, después medir.",
-  }}
-  siguiente={{ ruta: 'es/projects/anymove/', nombre: "AnyMove" }}
->
-<section class="bl es" id="contexto">
-<h2>El problema</h2><p>La gente empezaba a reservar <b>sin tener claro cómo funcionaba Helpling</b>. Eso se traducía en dudas, sesiones abandonadas y salidas tempranas, sobre todo entre quienes venían por primera vez.</p><p>No era una función que faltara. Era una barrera de comprensión justo en <b>el momento de mayor intención</b>.</p><p class="gq">¿Cómo explicamos lo justo para dar confianza, sin alargar el camino?</p></section>
-<section class="bl an" id="proceso">
-<div class="ca">
-<h2>Buscar la causa antes que la solución</h2><p>Combiné entrevistas, pruebas de usabilidad y análisis de la competencia con <b>talleres con otros equipos</b>. Separamos los problemas del cliente de los del proveedor antes de pensar en pantallas.</p></div>
-<div class="dos">
-<figure class="fg "><img src={m('img/g_sesion.webp')} alt="Sesión remota de usabilidad con la app y un participante con los ojos tapados" width="1024" height="555" loading="lazy"><div class="pie"><figcaption>Sesión de usabilidad a distancia, con la identidad protegida.</figcaption><button class="rb" type="button" data-z={m('img/g_sesion.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure>
-<figure class="fg "><img src={m('img/g_figma.webp')} alt="Tablero de Figma con puntos de entrada, versiones de pantalla y notas de interacción" width="1024" height="577" loading="lazy"><div class="pie"><figcaption>Puntos de entrada, versiones y notas para ingeniería.</figcaption><button class="rb" type="button" data-z={m('img/g_figma.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></div></section>
-<section class="bl so2"><div><span class="eq">Proceso</span>
-<h2>De la libreta a la prueba</h2><p>Dibujé a mano el registro y la reserva completos para <b>poner a prueba el recorrido</b> antes de pasar a pantallas definitivas.</p></div>
-<figure class="fg alta"><img src={m('img/g_boceto.webp')} alt="Bocetos a mano en tinta azul de las pantallas de registro y reserva" width="717" height="1024" loading="lazy"><div class="pie"><figcaption>Primeros bocetos del recorrido de reserva.</figcaption><button class="rb" type="button" data-z={m('img/g_boceto.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
-<section class="bl an">
-<div class="in"><span class="eq">Insight</span>
-<h2>Parecía un problema de conversión. Era un problema de claridad.</h2><p>Quien no entiende qué va a pasar después, no sigue. Aunque el botón sea perfecto.</p></div></section>
-<section class="bl an" id="opciones">
-<div class="ca">
-<h2>Tres opciones a prueba</h2><p>Además de los tres caminos, probamos signos de interrogación que explicaban cada duda en el momento en que aparecía.</p></div>
-<ul class="tc">
-<li>
-<h3>A. Bienvenida clásica</h3><p>Una introducción de varios pasos para explicar el servicio antes de empezar.</p></li>
-<li>
-<h3>B. Preguntas frecuentes</h3><p>Una página con respuestas, disponible antes o durante la reserva.</p></li>
-<li>
-<h3>C. Explicación en contexto</h3><p>Una ventana ligera, “How Helpling Works”, justo antes de reservar. <b>Fue la ganadora.</b></p></li></ul></section>
-<section class="bl so2" id="solucion"><div><span class="eq">Solución</span>
-<h2>La opción C</h2><p>Cuatro pasos cortos que cuentan qué va a pasar: eliges a un profesional, revisa tu petición, recibes la confirmación y puedes cancelar o cambiar la fecha.</p><p>Diseñé la <b>interacción y las microanimaciones</b>, y trabajé muy cerca de ingeniería hasta que se sintió bien en producción.</p><p><b>La decisión:</b> explicar el servicio sin obligar a nadie a pasar por una bienvenida completa.</p></div>
-<figure class="fg mov"><video src={m('video/como-funciona.mp4')} muted loop playsinline preload="metadata" aria-label="Ventana How Helpling Works con sus cuatro pasos"></video><div class="pie"><figcaption>“How Helpling Works”, en la app.</figcaption><button class="rb" type="button" data-v aria-label="Reproducir o pausar el vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pz" d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path class="pl" d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg></button></div></figure></section>
-<section class="bl an" id="resultados">
-<div class="ca">
-<h2>Un experimento que se quedó</h2><p>Un año después seguía en producción. Dejó de ser una prueba y pasó a formar parte del producto.</p></div>
-<dl class="ci"><div><dt>15%</dt><dd>más de conversión</dd></div><div><dt>+90%</dt><dd>de satisfacción</dd></div><div class=la><dt>+1 año</dt><dd>activo en producción</dd></div></dl>
-<ul class="tc d2">
-<li>
-<h3>Antes</h3>
-<ul>
-<li>Una barrera que nadie veía al entrar</li>
-<li>Abandonos tempranos</li>
-<li>Poca claridad sobre el servicio</li></ul></li>
-<li>
-<h3>Después</h3>
-<ul>
-<li>Una explicación corta, a tiempo</li>
-<li>Más reservas y más satisfacción</li>
-<li>Una mejora que duró</li></ul></li></ul></section>
-</Caso>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Crecimiento, caso de Luli Reyes</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0;url=${destino}`} />
+  </head>
+  <body><a href={destino}>Ver el caso de Helpling</a></body>
+</html>

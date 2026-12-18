@@ -1,21 +1,184 @@
 ---
-/** Dirección antigua: los tres casos de Helpling ahora tienen página propia. */
-import { r } from '../../../lib/cartel';
-const destino = r('es/projects/resolution-center/');
+import Caso from '../../../components/cartel/Caso.astro';
+import { m } from '../../../lib/cartel';
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <title>Resolution Center, caso de Luli Reyes</title>
-    <meta name="robots" content="noindex" />
-    <link rel="canonical" href={destino} />
-    <meta http-equiv="refresh" content={`0;url=${destino}`} />
-    <script is:inline define:vars={{ destino, base: r('es/projects/') }}>
-      const nuevas = { '#design-system': 'design-system/', '#growth': 'crecimiento/', '#growth-retention': 'crecimiento/' };
-      location.replace(nuevas[location.hash] ? base + nuevas[location.hash] : destino);
-    </script>
-  </head>
-  <body><a href={destino}>Ver el caso</a></body>
-</html>
+<Caso
+  nombre="Helpling"
+  subtitulo="Tres problemas, una empresa: confianza, orden y crecimiento"
+  entrada="Más de tres años en un marketplace de limpieza, con clientes y limpiadores en Alemania y Singapur. Estos son los tres problemas que más me enseñaron, contados como pasaron: lo que creíamos, lo que descubrimos y lo que decidimos."
+  descripcion="Caso de estudio de Helpling: tres problemas, una empresa: confianza, orden y crecimiento. Contexto, proceso, decisiones, resultados y aprendizajes."
+  superficie="s-granate"
+  datos={[
+    ["Rol", "Product Designer, y Senior desde 2023"],
+    ["Equipo", "Producto, Ingeniería, Datos, Marketing y Operaciones"],
+    ["Alcance", "Customer App, Partner App y Connect App, en Alemania y Singapur"],
+    ["Mi parte", "El Resolution Center de principio a fin, la auditoría y la librería del Design System, y los tests A/B de crecimiento"],
+    ["Resultado", "35% menos de coste operativo, 91% de adopción del autoservicio y 15% más de conversión"],
+  ]}
+  imagenes={["rc1", "ds1", "gr1", "rc3"]}
+  partes={[["intro", "Intro"], ["cap1", "1. Resolution Center"], ["cap2", "2. Design System"], ["cap3", "3. Crecimiento"], ["aprendizajes", "Aprendizajes"]]}
+  aprendizaje={{
+    antes: "Los tres problemas parecían distintos: uno de confianza, otro de orden y otro de conversión.",
+    cita: "En los tres, la respuesta fue hacer visible lo que estaba escondido.",
+    despues: "El estado de un caso, las reglas de un componente, cómo funciona el servicio. Cuando la gente entiende qué pasa, confía. Y cuando confía, usa el producto.",
+  }}
+  siguiente={{ ruta: 'es/projects/anymove/', nombre: "AnyMove" }}
+>
+<section class="bl cp" id="cap1"><p class="cap"><span>Capítulo 1</span></p>
+<h2 class="ch">Resolution Center</h2><p class="sb">Diseñar para dos personas que creen tener razón</p><p class="le">En Helpling, las quejas entre clientes y limpiadores las resolvía una persona del equipo, una por una. Diseñé un espacio donde los casos predecibles se resuelven solos y las personas se ocupan de los que de verdad las necesitan.</p>
+<dl class="da"><div><dt>Mi papel</dt><dd>Product Designer, de principio a fin, durante 6 meses</dd></div><div><dt>Con</dt><dd>Producto, Operaciones, Datos e Ingeniería</dd></div><div><dt>Reto</dt><dd>Resolver cada vez más quejas sin que el trabajo del equipo creciera al mismo ritmo.</dd></div></dl></section>
+<section class="bl es">
+<h2>El problema</h2><p>Cuando un limpiador no se presenta, o las horas facturadas no coinciden con las trabajadas, <b>dos personas quedan en lados opuestos</b> y las dos se sienten perjudicadas.</p><p>Cada uno de esos casos iba a Operaciones para investigar y decidir. Funcionaba mientras había pocos. Pero en un marketplace cada nueva reserva puede convertirse en una nueva queja, así que <b>crecer significaba más trabajo manual</b>.</p><p class="gq">¿Cómo resolvemos más casos sin que nadie sienta que no lo han escuchado?</p></section>
+<section class="bl so2"><div><span class="eq">A quién afectaba</span>
+<h2>Tres necesidades, un sistema</h2><p><b>Los clientes</b> querían la prueba de que su problema y su dinero estaban en buenas manos.</p><p><b>Los proveedores</b> querían que su trabajo y sus ingresos se juzgaran con justicia.</p><p><b>Operaciones</b> investigaba a mano casos que seguían siempre los mismos pocos patrones.</p></div>
+<figure class="fg venn"><svg viewBox="0 0 560 520" role="img" aria-label="Tres círculos que se cruzan: clientes, proveedores y Operaciones"><g fill="none" stroke-width="5"><circle cx="280" cy="180" r="150" stroke="var(--bermellon)"/><circle cx="180" cy="340" r="150" stroke="var(--rosa)"/><circle cx="380" cy="340" r="150" stroke="var(--ambar)"/></g><g font-family="Gig" font-weight="900" font-size="31" text-anchor="middle"><text x="280" y="130" fill="var(--bermellon)">CLIENTES</text><text x="134" y="392" fill="var(--rosa)">PROVEEDORES</text><text x="428" y="392" fill="var(--ambar)">OPERACIONES</text></g></svg></figure></section>
+<section class="bl an">
+<div class="ca">
+<h2>Primero entender el servicio</h2><p>Antes de dibujar una pantalla, mapeé el servicio: cómo entraban las quejas, dónde intervenía Operaciones y qué limitaba la automatización.</p><p>Los datos y las conversaciones con Operaciones mostraron que <b>la mayoría de los casos repetía un puñado de situaciones</b>. No todos, pero sí los suficientes para diseñar un autoservicio.</p></div>
+<div class="dos">
+<figure class="fg "><img src={m('img/c_mapa.webp')} alt="Manos colocando notas adhesivas sobre un mapa del recorrido impreso" width="1024" height="593" loading="lazy"><div class="pie"><figcaption>El mapa del recorrido, trabajado con los demás equipos.</figcaption><button class="rb" type="button" data-z={m('img/c_mapa.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure>
+<figure class="fg "><img src={m('img/c_pizarra.webp')} alt="Boceto en pizarra de la página de un caso con las opciones de reembolsar y rechazar" width="1024" height="576" loading="lazy"><div class="pie"><figcaption>Primera lógica de reembolsos: total, parcial y por horas.</figcaption><button class="rb" type="button" data-z={m('img/c_pizarra.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></div></section>
+<section class="bl an">
+<div class="in"><span class="eq">Insight</span>
+<h2>Un resultado justo puede sentirse injusto</h2><p>La gente no solo buscaba una respuesta. Necesitaba saber qué estaba pasando, qué información se había tenido en cuenta y qué venía después.</p></div></section>
+<section class="bl so2"><div><span class="eq">Decisiones</span>
+<h2>1. Mostrar el proceso, no solo el resultado</h2><p>En las pruebas de usabilidad, tanto clientes como proveedores tenían dificultades para encontrar el estado de su caso. Estaba enterrado. Lo moví al frente: <b>lo primero que ves al entrar es en qué punto está tu caso</b>.</p><p><b>A cambio de:</b> los límites legales restringían lo que podíamos contar. Diseñé para que el proceso fuera claro, sin explicar una lógica de decisión que no podíamos compartir.</p></div>
+<figure class="fg alta"><img src={m('img/c_estado.webp')} alt="Pantalla con el estado de un caso y su línea de tiempo: registro, revisión y resolución estimada" width="900" height="1957" loading="lazy"><div class="pie"><figcaption>El estado del caso, siempre a la vista.</figcaption><button class="rb" type="button" data-z={m('img/c_estado.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Decisiones</span>
+<h2>2. Un modelo, dos lados</h2><p>Cliente y proveedor comparten <b>la misma estructura de caso</b>, y cada uno la ve desde lo que necesita.</p><p><b>A cambio de:</b> sus intereses podían chocar dentro de la misma queja. Diseñé para que el proceso fuera justo para los dos, en lugar de mejorar la experiencia de una sola parte.</p></div>
+<figure class="fg "><img src={m('img/c_respuesta.webp')} alt="Flujo de pantallas con la respuesta del proveedor a una queja" width="1400" height="919" loading="lazy"><div class="pie"><figcaption>El recorrido del proveedor cuando recibe una queja.</figcaption><button class="rb" type="button" data-z={m('img/c_respuesta.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Decisiones</span>
+<h2>3. Automatizar lo predecible, proteger las excepciones</h2><p>Las ausencias, las cancelaciones y las horas mal facturadas siguen <b>rutas claras que terminan en un reembolso total o parcial</b>.</p><p><b>A cambio de:</b> no todo podía automatizarse. Cuando un caso se sale de lo habitual, hay un camino directo a una persona. El objetivo no era automatizar lo máximo, sino lo adecuado para cada caso.</p></div>
+<figure class="fg "><img src={m('img/c_noesta.webp')} alt="Flujo de pantallas para cuando el limpiador no se presenta" width="1800" height="1378" loading="lazy"><div class="pie"><figcaption>Qué pasa cuando el limpiador no llega.</figcaption><button class="rb" type="button" data-z={m('img/c_noesta.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an">
+<div class="ca">
+<h2>De principio a fin</h2><p>Operaciones aportó los patrones y las excepciones. Datos mostró cuáles merecía la pena ordenar. Ingeniería definió qué se podía automatizar de verdad y Producto equilibró prioridades. <b>Mi trabajo fue unirlo todo en una sola experiencia</b>.</p></div>
+<figure class="fg "><img src={m('img/c_flujo.webp')} alt="Flujo completo de pantallas desde que un cliente reporta un problema" width="1800" height="864" loading="lazy"><div class="pie"><figcaption>El flujo completo del cliente, desde que reporta un problema.</figcaption><button class="rb" type="button" data-z={m('img/c_flujo.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">El producto</span>
+<h2>Así funciona</h2><p>El cliente elige qué ha pasado, ve qué puede pedir y sigue su caso desde el mismo sitio.</p><p>¿Quieres ver el flujo completo? <a href="mailto:lucianareyes@gmail.com">Escríbeme</a> y te lo enseño.</p></div>
+<figure class="fg mov"><video src={m('video/resolution-center.mp4')} muted loop playsinline preload="metadata" aria-label="Recorrido por el Resolution Center en la app de Helpling"></video><div class="pie"><figcaption>El Resolution Center en la app.</figcaption><button class="rb" type="button" data-v aria-label="Reproducir o pausar el vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pz" d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path class="pl" d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg></button></div></figure></section>
+<section class="bl an">
+<div class="ca">
+<h2>Más casos resueltos, menos trabajo manual</h2><p>No fue solo una mejor experiencia para el cliente. Cambió dónde hacían falta las personas del equipo.</p></div>
+<dl class="ci"><div><dt>35%</dt><dd>menos coste operativo en Alemania</dd></div><div><dt>91%</dt><dd>de adopción del autoservicio</dd></div><div><dt>84%</dt><dd>de los casos resueltos sin un agente</dd></div></dl>
+<ul class="tc d2">
+<li>
+<h3>Antes</h3>
+<ul>
+<li>Investigación manual de casos que se repetían</li>
+<li>Operaciones ocupada en situaciones predecibles</li>
+<li>Poca visibilidad para clientes y proveedores</li></ul></li>
+<li>
+<h3>Después</h3>
+<ul>
+<li>Autoservicio para lo predecible</li>
+<li>Operaciones centrada en los casos complejos</li>
+<li>Un modelo que puede crecer con el marketplace</li></ul></li></ul></section>
+<section class="bl an" id="giro1"><div class="gi"><div><span class="eq">Lo que creíamos</span><p>Que lo importante era resolver rápido.</p></div><div><span class="eq">Lo que resultó</span><p>Lo que cambió la experiencia fue ver en qué punto estaba tu caso. El resultado era el mismo; la sensación de justicia, no.</p></div></div><p class="hd"><b>Qué haría distinto hoy.</b> Mediría la sensación de justicia desde el primer día, no solo el tiempo de resolución.</p></section>
+<section class="bl es">
+<h2>Lo que me llevo</h2><p>La justicia y la sensación de justicia no son lo mismo. Mostrar el estado no cambió el resultado de ningún caso. Cambió cuán justo se sentía el proceso.</p>
+<blockquote>La automatización debería quitar fricción, no la sensación de ser escuchado.</blockquote><p>La eficiencia no puede lograrse a costa de la confianza. Automatizar solo funciona si las dos partes pueden entender y aceptar el proceso.</p></section>
+<section class="bl cp" id="cap2"><p class="cap"><span>Capítulo 2</span></p>
+<h2 class="ch">Design System</h2><p class="sb">Escalar un producto empieza por escalar las decisiones</p><p class="le">En Helpling, cada app resolvía las mismas cosas a su manera. Audité las tres, encontré lo que se repetía y lo llevé a una sola librería de componentes.</p>
+<dl class="da"><div><dt>Mi papel</dt><dd>Senior Product Designer, durante 6 meses</dd></div><div><dt>Con</dt><dd>Diseño e ingeniería</dd></div><div><dt>Reto</dt><dd>Poner orden en un producto que había crecido rápido en varios mercados y equipos.</dd></div></dl></section>
+<section class="bl es">
+<h2>Contexto</h2><p>El producto había crecido rápido, en varios mercados y con varios equipos. Para una sola acción, como un botón principal, había <b>seis versiones distintas</b>.</p><p>Quise aportar estructura. Lo que empezó como una forma de ordenar mi propio trabajo acabó siendo <b>el primer Design System compartido de la empresa</b>, pensado para que diseño e ingeniería hablaran el mismo idioma.</p><p class="gq">¿Cómo hacemos que tres apps parezcan hechas por las mismas manos?</p></section>
+<section class="bl an">
+<div class="ca">
+<h2>El producto no estaba roto, pero costaba cada vez más</h2><p>Audité las tres apps, en móvil y escritorio, y quedó claro por qué. Los diseñadores volvían a inventar lo que ya existía y los ingenieros construían versiones un poco distintas de lo mismo.</p></div>
+<dl class="ci"><div><dt>6</dt><dd>versiones del botón principal</dd></div><div><dt>3</dt><dd>librerías de iconos distintas</dd></div><div><dt>0</dt><dd>documentación compartida</dd></div></dl></section>
+<section class="bl an">
+<div class="in"><span class="eq">Insight</span>
+<h2>Nadie tenía una única fuente de verdad</h2><p>Cada pantalla nueva obligaba a decidir otra vez cosas que ya estaban decididas. El problema no era el dibujo, eran las decisiones repetidas.</p></div></section>
+<section class="bl so2"><div><span class="eq">Enfoque</span>
+<h2>1. Ordenar de lo pequeño a lo grande</h2><p>No esperé a que alguien me lo pidiera. Empecé por organizar mi trabajo y lo fui llevando al resto.</p><p>Usé <b>Atomic Design</b> para estructurar el sistema con lógica: de las piezas más pequeñas a las plantillas completas.</p></div>
+<figure class="fg "><img src={m('img/d_modal.webp')} alt="Componente Modal en Figma con sus capas, propiedades y variantes de botón" width="551" height="381" loading="lazy"><div class="pie"><figcaption>El componente Modal por dentro: capas, propiedades y variantes.</figcaption><button class="rb" type="button" data-z={m('img/d_modal.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Enfoque</span>
+<h2>2. De tres apps a una librería</h2><p>Revisé <b>cada app por separado</b>, distinguiendo siempre móvil y escritorio, para ver qué piezas hacían lo mismo con distinto aspecto.</p><p>Con ese inventario decidí qué se quedaba, qué se unía y qué sobraba, y <b>reconstruí los componentes en una base común</b>.</p></div>
+<figure class="fg "><img src={m('img/ds3.webp')} alt="Piezas de interfaz en tres dimensiones: botones, interruptores y campos" width="920" height="920" loading="lazy"><div class="pie"><figcaption>Las piezas del sistema.</figcaption><button class="rb" type="button" data-z={m('img/ds3.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl so2"><div><span class="eq">Enfoque</span>
+<h2>3. Sentar las bases con ingeniería</h2><p>Definí las reglas de <b>tipografía, espaciado y color</b> con Auto Layout y Variants de Figma.</p><p>Desde el primer día respeté <b>los nombres que usaba ingeniería</b>, para que una pieza se llamara igual en el diseño y en el código.</p></div>
+<figure class="fg "><img src={m('img/ds4.webp')} alt="Detalle en tres dimensiones de un componente del sistema" width="920" height="920" loading="lazy"><div class="pie"><figcaption>Una pieza, un nombre, un solo sitio donde cambiarla.</figcaption><button class="rb" type="button" data-z={m('img/ds4.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an">
+<div class="ca">
+<h2>El sistema en el producto</h2><p>Elegir a un profesional, reservar una fecha, ver tu panel o pedir ayuda. Pantallas muy distintas que <b>ahora comparten un mismo lenguaje</b>.</p></div>
+<figure class="fg "><img src={m('img/d_pantallas.webp')} alt="Cuatro pantallas de Helpling: proveedores, calendario, panel y ayuda" width="1024" height="439" loading="lazy"><div class="pie"><figcaption>Proveedores, calendario, panel y ayuda.</figcaption><button class="rb" type="button" data-z={m('img/d_pantallas.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an">
+<div class="ca">
+<h2>Qué cambió</h2><p>Una base común para las tres apps.</p></div>
+<ul class="tc">
+<li>
+<h3>Para diseño</h3>
+<ul>
+<li>Una sola librería</li>
+<li>Componentes con variantes</li>
+<li>Reglas escritas</li></ul></li>
+<li>
+<h3>Para ingeniería</h3>
+<ul>
+<li>Los mismos nombres</li>
+<li>Una sola referencia</li>
+<li>Menos versiones de lo mismo</li></ul></li>
+<li>
+<h3>Para quien usa la app</h3>
+<ul>
+<li>Botones que siempre funcionan igual</li>
+<li>Pantallas más coherentes</li>
+<li>Móvil y escritorio alineados</li></ul></li></ul></section>
+<section class="bl an" id="giro2"><div class="gi"><div><span class="eq">Lo que creíamos</span><p>Que con tener los componentes bien hechos alcanzaba.</p></div><div><span class="eq">Lo que resultó</span><p>Un sistema se usa cuando alguien lo cuida y cuando diseño e ingeniería lo nombran igual.</p></div></div><p class="hd"><b>Qué haría distinto hoy.</b> Sumaría a ingeniería desde la auditoría y dejaría claro desde el principio quién lo mantiene.</p></section>
+<section class="bl es">
+<h2>Lo que me llevo</h2><p>Construir las bases técnicas es un hito enorme, pero no es el final.</p>
+<blockquote>Crear los componentes es solo la mitad.</blockquote><p>Un sistema no sobrevive solo por la calidad de su diseño. Para que se use de verdad hay que tender puentes entre equipos, compartir la responsabilidad y seguir el ritmo de la empresa.</p></section>
+<section class="bl cp" id="cap3"><p class="cap"><span>Capítulo 3</span></p>
+<h2 class="ch">Crecimiento y retención</h2><p class="sb">Una explicación a tiempo, un 15% más de conversión</p><p class="le">Mucha gente empezaba a reservar en Helpling y lo dejaba a medias. No faltaba una función: faltaba entender cómo funcionaba el servicio.</p>
+<dl class="da"><div><dt>Mi papel</dt><dd>Senior Product Designer de crecimiento y retención</dd></div><div><dt>Con</dt><dd>Producto, Datos, Ingeniería, Marketing y Operaciones</dd></div><div><dt>Reto</dt><dd>Dar a la gente el contexto justo para seguir adelante, sin frenar la reserva.</dd></div></dl></section>
+<section class="bl es">
+<h2>El problema</h2><p>La gente empezaba a reservar <b>sin tener claro cómo funcionaba Helpling</b>. Eso se traducía en dudas, sesiones abandonadas y salidas tempranas, sobre todo entre quienes venían por primera vez.</p><p>No era una función que faltara. Era una barrera de comprensión justo en <b>el momento de mayor intención</b>.</p><p class="gq">¿Cómo explicamos lo justo para dar confianza, sin alargar el camino?</p></section>
+<section class="bl an">
+<div class="ca">
+<h2>Buscar la causa antes que la solución</h2><p>Combiné entrevistas, pruebas de usabilidad y análisis de la competencia con <b>talleres con otros equipos</b>. Separamos los problemas del cliente de los del proveedor antes de pensar en pantallas.</p></div>
+<div class="dos">
+<figure class="fg "><img src={m('img/g_sesion.webp')} alt="Sesión remota de usabilidad con la app y un participante con los ojos tapados" width="1024" height="555" loading="lazy"><div class="pie"><figcaption>Sesión de usabilidad a distancia, con la identidad protegida.</figcaption><button class="rb" type="button" data-z={m('img/g_sesion.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure>
+<figure class="fg "><img src={m('img/g_figma.webp')} alt="Tablero de Figma con puntos de entrada, versiones de pantalla y notas de interacción" width="1024" height="577" loading="lazy"><div class="pie"><figcaption>Puntos de entrada, versiones y notas para ingeniería.</figcaption><button class="rb" type="button" data-z={m('img/g_figma.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></div></section>
+<section class="bl so2"><div><span class="eq">Proceso</span>
+<h2>De la libreta a la prueba</h2><p>Dibujé a mano el registro y la reserva completos para <b>poner a prueba el recorrido</b> antes de pasar a pantallas definitivas.</p></div>
+<figure class="fg alta"><img src={m('img/g_boceto.webp')} alt="Bocetos a mano en tinta azul de las pantallas de registro y reserva" width="717" height="1024" loading="lazy"><div class="pie"><figcaption>Primeros bocetos del recorrido de reserva.</figcaption><button class="rb" type="button" data-z={m('img/g_boceto.webp')} aria-label="Ampliar la imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4.500 4.500l6 6M19.500 19.500l-6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></figure></section>
+<section class="bl an">
+<div class="in"><span class="eq">Insight</span>
+<h2>Parecía un problema de conversión. Era un problema de claridad.</h2><p>Quien no entiende qué va a pasar después, no sigue. Aunque el botón sea perfecto.</p></div></section>
+<section class="bl an">
+<div class="ca">
+<h2>Tres opciones a prueba</h2><p>Además de los tres caminos, probamos signos de interrogación que explicaban cada duda en el momento en que aparecía.</p></div>
+<ul class="tc">
+<li>
+<h3>A. Bienvenida clásica</h3><p>Una introducción de varios pasos para explicar el servicio antes de empezar.</p></li>
+<li>
+<h3>B. Preguntas frecuentes</h3><p>Una página con respuestas, disponible antes o durante la reserva.</p></li>
+<li>
+<h3>C. Explicación en contexto</h3><p>Una ventana ligera, “How Helpling Works”, justo antes de reservar. <b>Fue la ganadora.</b></p></li></ul></section>
+<section class="bl so2"><div><span class="eq">Solución</span>
+<h2>La opción C</h2><p>Cuatro pasos cortos que cuentan qué va a pasar: eliges a un profesional, revisa tu petición, recibes la confirmación y puedes cancelar o cambiar la fecha.</p><p>Diseñé la <b>interacción y las microanimaciones</b>, y trabajé muy cerca de ingeniería hasta que se sintió bien en producción.</p><p><b>La decisión:</b> explicar el servicio sin obligar a nadie a pasar por una bienvenida completa.</p></div>
+<figure class="fg mov"><video src={m('video/como-funciona.mp4')} muted loop playsinline preload="metadata" aria-label="Ventana How Helpling Works con sus cuatro pasos"></video><div class="pie"><figcaption>“How Helpling Works”, en la app.</figcaption><button class="rb" type="button" data-v aria-label="Reproducir o pausar el vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pz" d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path class="pl" d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg></button></div></figure></section>
+<section class="bl an">
+<div class="ca">
+<h2>Un experimento que se quedó</h2><p>Un año después seguía en producción. Dejó de ser una prueba y pasó a formar parte del producto.</p></div>
+<dl class="ci"><div><dt>15%</dt><dd>más de conversión</dd></div><div><dt>+90%</dt><dd>de satisfacción</dd></div><div class=la><dt>+1 año</dt><dd>activo en producción</dd></div></dl>
+<ul class="tc d2">
+<li>
+<h3>Antes</h3>
+<ul>
+<li>Una barrera que nadie veía al entrar</li>
+<li>Abandonos tempranos</li>
+<li>Poca claridad sobre el servicio</li></ul></li>
+<li>
+<h3>Después</h3>
+<ul>
+<li>Una explicación corta, a tiempo</li>
+<li>Más reservas y más satisfacción</li>
+<li>Una mejora que duró</li></ul></li></ul></section>
+<section class="bl an" id="giro3"><div class="gi"><div><span class="eq">Lo que creíamos</span><p>Que una introducción completa explicaría mejor el servicio.</p></div><div><span class="eq">Lo que resultó</span><p>Ganó lo más sencillo: cuatro pasos cortos, justo antes de reservar.</p></div></div><p class="hd"><b>Qué haría distinto hoy.</b> Probaría primero la versión más simple, antes de construir las más elaboradas.</p></section>
+<section class="bl es">
+<h2>Lo que me llevo</h2><p>Los números dicen dónde se va la gente. Las conversaciones dicen por qué.</p>
+<blockquote>El abandono parecía de conversión. Por debajo, era de claridad.</blockquote><p>Probar cada semana no sirve de mucho si no sabes qué pregunta estás haciendo. Primero entender, después medir.</p></section>
+</Caso>
